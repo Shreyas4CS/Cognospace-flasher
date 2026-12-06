@@ -151,10 +151,8 @@ window.SPARKY_CONFIG = {
        answer  : what Sparky says (simple HTML like <b>bold</b> is fine)
        buttons : optional, [{ label: 'Text', href: 'https://...' }]            */
   faq: [
-    {
-      keys: ['nano', 'arduino', 'atmega', 'old bootloader', 'bootloader'],
-      answer: 'To flash an <b>Arduino Nano</b>, pick <b>Arduino Nano</b> under <b>Choose your board</b> on the right of the flasher, then press Connect. If it says the bootloader did not answer, set <b>Bootloader</b> in the Connection panel to <b>Old (57600)</b>: most clone Nanos use it. Close the Arduino IDE first, because only one program can use the port.',
-    },
+    /* Arduino Nano questions are answered by Sparky itself (js/sparky.js), so
+       don't add a 'nano' or 'arduino' key here: it would hide those answers. */
     {
       keys: ['erase', 'erase flash', 'whole flash'],
       answer: 'Tick <b>Erase the whole flash first</b> in the Write firmware panel when a Coggy behaves strangely after flashing. It wipes old settings too, so the flash takes a little longer.',

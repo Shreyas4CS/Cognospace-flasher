@@ -1719,6 +1719,9 @@ window.CoggyApp = {
   board: () => ({ ...BOARD() }),
   boards: () => BOARD_LIST.map((b) => ({ ...b })),
   setBoard: (id) => setBoard(id),
+  /* the activities the picked board shows, and whether one runs on a board */
+  shelf: () => shelf(),
+  supports: (code, boardId = state.board) => supports(allActivities().find((x) => x.code === code), boardId),
   openActivity: (code) => { const a = allActivities().find((x) => x.code === code); if (a) openActivity(a); return !!a; },
   /* For Sparky: is the code on the server, and for table wise code, on which tables? */
   codeStatus: async (code) => {

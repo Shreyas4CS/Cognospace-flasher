@@ -39,6 +39,31 @@
   const mailBtn = () => EMAIL ? { label: 'Email us', href: 'mailto:' + EMAIL, icon: 'mail' } : null;
   const flasherBtn = () => ({ label: 'Open the flasher', run: () => { location.hash = '#/flash'; }, icon: 'bolt' });
 
+  /* ---------- boards: ESP32 (Coggy) and Arduino Nano ---------- */
+  const NANO_RX = /\b(nano|nanos|arduino|atmega|atmega328|atmega328p|328p|uno)\b/;
+  const ESP_RX = /\b(esp32|esp|coggy|coggys)\b/;
+  const ctx = { nano: false };            // is this question about the Nano? set per message
+  const isNanoBoard = () => boardNow().id === 'nano';
+  const hasBoard = (id) => !window.CoggyApp?.boards || window.CoggyApp.boards().some((b) => b.id === id);
+  function switchTo(id) {
+    if (!window.CoggyApp?.setBoard) { location.hash = '#/flash'; return; }
+    location.hash = '#/flash';
+    window.CoggyApp.setBoard(id);
+  }
+  const switchBtn = (id) => {
+    if (!hasBoard(id) || boardNow().id === id) return null;
+    const label = id === 'nano' ? 'Switch to Arduino Nano' : 'Switch to ESP32';
+    return { label, run: () => { switchTo(id); say(`Done! The flasher is now set to <b>${id === 'nano' ? 'Arduino Nano' : 'ESP32'}</b>. 👍 The shelf now shows the activities for this board.`).then(askHelped); }, icon: 'bolt' };
+  };
+  /* "nano activities" while the ESP32 is picked: switch so the list matches */
+  function boardFromQ(t) {
+    if (NANO_RX.test(t) && !ESP_RX.test(t) && !isNanoBoard() && hasBoard('nano')) switchTo('nano');
+    else if (ESP_RX.test(t) && !NANO_RX.test(t) && isNanoBoard() && hasBoard('esp32')) switchTo('esp32');
+  }
+  /* the activities the picked board shows (Nano hides modules switched off in settings.js) */
+  const shelfActs = () => window.CoggyApp?.shelf ? window.CoggyApp.shelf() : activities();
+  const runsOn = (a, id = boardNow().id) => window.CoggyApp?.supports ? window.CoggyApp.supports(a.code, id) : true;
+
   /* ---------- catalogue ---------- */
   function activities() {
     if (window.CoggyApp?.activities) return window.CoggyApp.activities();
@@ -48,7 +73,7 @@
     } catch { return []; }
   }
   const gradeLabel = (g) => g === 'resources' ? 'Educator Resources' : `Class ${g}`;
-  const grades = () => [...new Set(activities().map((a) => a.grade))];
+  const grades = () => [...new Set(shelfActs().map((a) => a.grade))];
   const CATS = ['Mechatronics', 'IoT/Automation', 'AI', 'Educator Resources'];
   const catOf = (a) => CATS.includes(a.category) ? a.category : 'Mechatronics';
 
@@ -167,7 +192,7 @@
   }
 
   const MENU = [
-    'How do I flash a Coggy?', 'What\'s ready to flash?', 'Browse activities', 'Download drivers', 'Sensor testing',
+    'How do I flash a Coggy?', 'Using an Arduino Nano', 'What\'s ready to flash?', 'Browse activities', 'Download drivers', 'Sensor testing',
     'Coggy not connecting', 'Table wise or Universal?', 'About CognoSpace', 'Who developed this?',
   ];
 
@@ -192,15 +217,16 @@
   /* ---------- class → module → activity ---------- */
   function showClasses(intro) {
     const list = grades().map((g) => {
-      const b = itemBtn(gradeLabel(g), `${activities().filter((a) => a.grade === g && !a.soon).length} ready`);
+      const b = itemBtn(gradeLabel(g), `${shelfActs().filter((a) => a.grade === g && !a.soon).length} ready`);
       b.addEventListener('click', () => { userSays(gradeLabel(g)); showModules(g); });
       return b;
     });
-    return say(typeof intro === 'string' ? intro : 'Which class are you teaching? 🎒', { list, chips: MENU });
+    const on = isNanoBoard() ? ' (showing <b>Arduino Nano</b> activities)' : '';
+    return say(typeof intro === 'string' ? intro : `Which class are you teaching? 🎒${on}`, { list, chips: MENU });
   }
 
   function showModules(g) {
-    const acts = activities().filter((a) => String(a.grade) === String(g));
+    const acts = shelfActs().filter((a) => String(a.grade) === String(g));
     if (!acts.length) {
       return say(`I couldn't find ${gradeLabel(g)} on the shelf. These classes are available:`, {})
         .then(showClasses);
@@ -217,7 +243,7 @@
   }
 
   function showActivities(g, cat) {
-    const acts = activities().filter((a) => String(a.grade) === String(g) && catOf(a) === cat)
+    const acts = shelfActs().filter((a) => String(a.grade) === String(g) && catOf(a) === cat)
       .sort((a, b) => (a.soon ? 1 : 0) - (b.soon ? 1 : 0));
     const list = acts.map((a) => activityBtn(a));
     const ready = acts.filter((a) => !a.soon).length;
@@ -255,6 +281,13 @@
   /* ---------- "guide me, or just open it?" ---------- */
   async function offerGuide(a) {
     const grade = a.grade ? ` · ${gradeLabel(a.grade)}` : '';
+    if (!runsOn(a)) {
+      const other = (window.CoggyApp?.boards?.() || []).find((b) => b.id !== boardNow().id && runsOn(a, b.id));
+      if (!other) return say(`<b>${a.name}</b> (${a.code}) has no program for any board yet. ⏳`, { chips: MENU });
+      return say(`<b>${a.name}</b> (${a.code}${grade}) isn't available on the <b>${boardNow().label}</b>. ${other.id === 'esp32' ? 'It needs the <b>ESP32</b> (Wi-Fi / IoT / AI activities only run on the ESP32).' : `It only has a program for the <b>${other.label}</b>.`}<br><br>Switch the board to open it?`,
+        { actions: [{ label: `Switch to ${other.label} and open it`, run: () => { switchTo(other.id); setTimeout(() => offerGuide(activities().find((x) => x.code === a.code) || a), 300); }, icon: 'bolt' }],
+          chips: MENU });
+    }
     const st = await codeStatus(a);
     if (!st.ready) {
       return say(`I found <b>${a.name}</b> (${a.code}${grade}). 🔎<br><br>${statusHtml(st)}<br><br>Ask your CognoSpace trainer if you need it soon.`,
@@ -301,8 +334,12 @@
       { el: card, title: 'This is your activity',
         text: `<b>${a.name}</b> is selected and loaded into the flasher. Later you can click any card on the shelf to pick it the same way.` },
       { el: () => card()?.querySelector('.card__top .card__wire') || card()?.querySelector('.card__wire'), title: 'Check the wiring',
-        text: 'Click <b>Wiring</b> to see which part goes on which Coggy pin. Connect the parts first, then close the sheet and press <b>Next</b>.' },
+        text: `Click <b>Wiring</b> to see which part goes on which ${boardNow().short} pin. Connect the parts first, then close the sheet and press <b>Next</b>.` },
     ];
+    if (isNanoBoard()) {
+      steps.push({ el: () => { const r = q('#bootRow'); return r && !r.hidden ? r : null; }, title: 'Nano bootloader',
+        text: 'Leave this on <b>Auto</b>: the flasher tries the new bootloader, then the old one. If the Nano says it <b>did not answer</b>, choose <b>Old (57600)</b> here: most clone Nanos use it.' });
+    }
     if (uni) {
       steps.push({ el: () => { const h = q('#uniHint'); return h && !h.hidden ? h : q('#targetName'); }, title: 'No table needed',
         text: 'This activity uses <b>Universal code</b>, so every table gets the same program. There\'s nothing to pick here.' });
@@ -316,7 +353,9 @@
     steps.push({ el: () => q('#navConnect'), title: 'Connect the Coggy',
       text: connected()
         ? `Your ${boardNow().short} is already connected ✓`
-        : `Plug the ${boardNow().short} in with a USB <b>data</b> cable, then click <b>Connect ${boardNow().short}</b> and choose its port in the pop-up.`,
+        : isNanoBoard()
+          ? 'Plug the Nano in with a mini-USB <b>data</b> cable, close the Arduino IDE if it is open, then click <b>Connect Nano</b> and choose the port called <b>USB-SERIAL CH340</b> (or <b>FT232R</b> on a genuine Nano).'
+          : `Plug the ${boardNow().short} in with a USB <b>data</b> cable, then click <b>Connect ${boardNow().short}</b> and choose its port in the pop-up.`,
       wait: connected() ? null : connected, waitText: `Waiting for the ${boardNow().short} to connect…`, okText: () => `${boardNow().short} connected ✓` });
     steps.push({ el: () => q('#flashBtn'), title: 'Flash it!',
       text: `Click <b>Flash the ${boardNow().short}</b>. Keep the cable plugged in until the success pop-up appears. 🎉`,
@@ -418,7 +457,7 @@
       wrap.remove();
       tourOn = null;
       if (!finished) return;
-      say(`That's the whole journey for <b>${a.name}</b>! 🎉 When the green tick pops up, the Coggy is running its new program.`, {}).then(askHelped);
+      say(`That's the whole journey for <b>${a.name}</b>! 🎉 When the green tick pops up, the ${boardNow().short} is running its new program.`, {}).then(askHelped);
       if (!matchMedia('(max-width:560px)').matches) open();
     }
 
@@ -444,8 +483,8 @@
     else location.hash = '#/flash';
     const uni = String(a.codeType).toLowerCase() === 'universal';
     const next = uni
-      ? 'It uses <b>Universal code</b>, so there\'s no table to pick. Connect your Coggy and press <b>Flash</b>.'
-      : 'It uses <b>Table wise code</b>. Pick your table, connect your Coggy, then press <b>Flash</b>.';
+      ? `It uses <b>Universal code</b>, so there's no table to pick. Connect your ${boardNow().short} and press <b>Flash</b>.`
+      : `It uses <b>Table wise code</b>. Pick your table, connect your ${boardNow().short}, then press <b>Flash</b>.`;
     if (matchMedia('(max-width:560px)').matches) setTimeout(close, 1400);
     return say(`Done! I've opened <b>${a.name}</b> (${a.code}) in the flasher. ${next}`).then(askHelped);
   }
@@ -457,6 +496,23 @@
 
   /* ---------- knowledge ---------- */
   const STEPS = '<ol><li>Pick your board (ESP32 Coggy or Arduino Nano) under <b>Choose your board</b>.</li><li>Plug it into the computer with a USB data cable.</li><li>Press <b>Connect</b> and choose the port in the pop-up.</li><li>Pick the activity from the shelf (or ask me to find it).</li><li>For <b>Table wise</b> activities, pick your table.</li><li>Press <b>Flash</b> and wait for the success pop-up. 🎉</li></ol>';
+  const NANO_STEPS = '<ol>'
+    + '<li>On the flasher page, pick <b>Arduino Nano</b> under <b>Choose your board</b> (on the right).</li>'
+    + '<li>Close the <b>Arduino IDE</b> and any serial monitor: only one program can use the port.</li>'
+    + '<li>Plug the Nano in with a mini-USB <b>data</b> cable.</li>'
+    + '<li>Press <b>Connect Nano</b> and pick <b>USB-SERIAL CH340</b> (clone Nano) or <b>FT232R USB UART</b> (genuine Nano) in the pop-up.</li>'
+    + '<li>Leave <b>Bootloader</b> on <b>Auto</b> in the Connection panel.</li>'
+    + '<li>Pick the activity from the shelf. For <b>Table wise</b> activities, pick your table too.</li>'
+    + '<li>Press <b>Flash the Nano</b>. It writes, then reads the program back to check it, in about 10 to 20 seconds. 🎉</li>'
+    + '</ol>';
+  const NANO_CHIPS = ['How do I flash a Nano?', 'Nano not connecting', 'Nano bootloader', 'Nano drivers (CH340)',
+    'Why no AI / IoT on Nano?', 'ESP32 vs Nano', 'Upload my own .hex', { label: 'Walk me through it', run: () => nanoWalk() }];
+
+  /* a Nano walkthrough: switch the board, then pick an activity and press "Guide me" */
+  function nanoWalk() {
+    if (!isNanoBoard() && hasBoard('nano')) switchTo('nano');
+    return showClasses('Let\'s walk through it on the <b>Arduino Nano</b>! 🧭 I\'ve set the flasher to the Nano. Pick your <b>class</b>, then an activity, and press <b>Guide me</b>: I\'ll point at every step on the screen, from the bootloader to the Flash button.');
+  }
 
   const INTENTS = [
     { id: 'thanks', keys: ['thank', 'thanks', 'thx', 'bye', 'solved', 'that helped', 'got it', 'done', 'great', 'awesome', 'ok thanks'],
@@ -467,34 +523,106 @@
       run: () => answer(`${C.developer || ''} 🛠️<br><br>${C.aboutCognoSpace || ''}`, [{ label: 'Visit cognospace.in', href: C.website, icon: 'web' }]) },
     { id: 'bot', keys: ['who are you', 'your name', 'what are you', 'are you a bot', 'are you human', 'sparky'],
       run: () => answer(`I'm <b>${NAME}</b> ⚡, a little helper built into Coggy Flasher. I can find activities, get you drivers, explain flashing and answer questions about CognoSpace and the Coggy.`) },
-    { id: 'drivers', keys: ['driver', 'drivers', 'ch340', 'cp2102', 'cp210', 'usb driver', 'install driver', 'exe', 'zip'],
-      run: () => answer('Here are the USB drivers for Windows. 💾 Download the zip, extract it, run the installer inside, then unplug the Coggy and plug it back in. The install guide walks through every step with pictures.<br><br>You only need this if the Coggy doesn\'t show up when you press <b>Connect Coggy</b>.', [driversBtn(), driverGuideBtn()]) },
+    { id: 'walk', test: (t) => /\b(walk ?through|walkthrough|walk me|guide me|show me around|tour|demo)\b/.test(t),
+      run: () => ctx.nano ? nanoWalk() : showClasses('Pick your <b>class</b>, then an activity, and press <b>Guide me</b>: I\'ll point at every step on the screen. 🧭') },
+    { id: 'switch', test: (t) => /\b(switch|change|choose|select|set|swap)\b/.test(t) && /\b(board|nano|arduino|esp32|esp|coggy)\b/.test(t) && !/\b(table|bootloader|speed|baud|port|offset|name|names|cable)\b/.test(t),
+      run: (t) => {
+        const want = NANO_RX.test(t) && !ESP_RX.test(t) ? 'nano' : ESP_RX.test(t) && !NANO_RX.test(t) ? 'esp32' : null;
+        if (want && hasBoard(want)) {
+          if (boardNow().id === want) return answer(`The flasher is already set to <b>${boardNow().label}</b>. ✅`);
+          switchTo(want);
+          return say(`Done! The flasher is now set to <b>${want === 'nano' ? 'Arduino Nano' : 'ESP32'}</b>. 👍 The shelf, the Connect button and the firmware folder all follow the board.`).then(askHelped);
+        }
+        return answer(`The board is picked under <b>Choose your board</b> on the right of the flasher page. It's set to <b>${boardNow().label}</b> right now. Which board is on your bench?`,
+          [switchBtn('esp32'), switchBtn('nano')]);
+      } },
+    { id: 'compare', test: (t) => (NANO_RX.test(t) && ESP_RX.test(t) && /\b(difference|differences|different|compare|comparison|vs|versus|better|or)\b/.test(t))
+        || (/\b(difference|differences|compare|comparison|vs|versus|which board)\b/.test(t) && /\b(board|boards|nano|arduino|esp32|coggy)\b/.test(t)),
+      run: () => answer('<b>ESP32 (Coggy)</b> vs <b>Arduino Nano</b>: ⚖️<ul>'
+        + '<li><b>Wi-Fi & Bluetooth:</b> ESP32 yes · Nano no</li>'
+        + '<li><b>Modules:</b> ESP32 runs every module (Mechatronics, IoT/Automation, AI) · Nano runs Mechatronics (IoT/Automation and AI need Wi-Fi)</li>'
+        + '<li><b>USB chip / driver:</b> ESP32 uses <b>CP210x</b> · Nano uses <b>CH340</b> (genuine Nanos use FTDI)</li>'
+        + '<li><b>Program file:</b> ESP32 <code>firmware.bin</code> · Nano <code>firmware.hex</code></li>'
+        + '<li><b>Connection setting:</b> ESP32 has Transfer speed · Nano has Bootloader (Auto / New / Old)</li>'
+        + '<li><b>Program size:</b> ESP32 has megabytes · Nano has about 30 KB</li></ul>'
+        + `The flasher is set to <b>${boardNow().label}</b> right now.`, [switchBtn('esp32'), switchBtn('nano')]) },
+    { id: 'nanolimits', test: (t) => (NANO_RX.test(t) && (/\b(wifi|wi-fi|iot|automation|ai|bluetooth|ble|internet|module|modules)\b/.test(t) || /\b(fewer|less) activit/.test(t)))
+        || (isNanoBoard() && !ESP_RX.test(t) && /\b(ai|iot|automation|wifi|wi-fi)\b/.test(t) && /\b(missing|where|not showing|gone|hidden|cant|can't|cannot|not there|not available|why|no)\b/.test(t)),
+      run: () => answer('The <b>Arduino Nano</b> has no Wi-Fi or Bluetooth, so the <b>IoT/Automation</b> and <b>AI</b> activities only run on the <b>ESP32 (Coggy)</b>. 📶 When the Nano is picked, the shelf shows just the activities with Nano programs, mostly <b>Mechatronics</b>.<br><br>Some activities also have a different name on the Nano. To flash an IoT or AI activity, switch the board to ESP32.',
+        [switchBtn('esp32')]) },
+    { id: 'toobig', keys: ['too big', 'too large', 'size', 'memory', 'no room', 'bytes', 'reaches into', 'space'],
+      run: () => answer(ctx.nano
+        ? 'An Arduino Nano has room for <b>30,720 bytes</b> of program (the bootloader uses the rest). 📏 If the flasher says the file is too big or "reaches into the bootloader", you probably dropped the <code>with_bootloader.hex</code>. Use the plain <code>.hex</code> from Export Compiled Binary instead. If the sketch really is too big, remove libraries or text it doesn\'t need.'
+        : 'The ESP32 has megabytes of flash, so size is rarely a problem. 📏 If a custom build won\'t fit, check you picked the right <code>.bin</code> and offset.') },
+    { id: 'hex', keys: ['hex', 'own code', 'my own', 'own program', 'own sketch', 'my sketch', 'custom', 'export compiled', 'compiled binary', 'drop', 'upload file', 'own build', 'own file', 'bin', 'bin file'],
+      run: () => ctx.nano
+        ? answer('To flash <b>your own sketch</b> on an Arduino Nano: 📄<ol>'
+          + '<li>In the <b>Arduino IDE</b>, pick <b>Arduino Nano</b> and the right processor (ATmega328P or Old Bootloader).</li>'
+          + '<li>Click <b>Sketch → Export Compiled Binary</b>.</li>'
+          + '<li>Open the sketch folder and take the plain <code>.hex</code>, <b>not</b> the one ending in <code>with_bootloader.hex</code>.</li>'
+          + '<li>Drop it on <b>Drop your own build here</b> in the Write firmware panel, connect the Nano and press Flash.</li></ol>'
+          + 'The file stays on your computer. A Nano program can be up to <b>30,720 bytes</b>.', [flasherBtn(), switchBtn('nano')])
+        : answer('To flash <b>your own build</b> on an ESP32: 📄 drop a merged <code>.bin</code> on <b>Drop your own build here</b> in the Write firmware panel. It\'s written at 0x0. If it\'s a plain app <code>.bin</code> (not merged), set <b>Flash offset</b> to <b>0x10000</b>. The file stays on your computer.', [flasherBtn()]) },
+    { id: 'nanoreset', test: (t) => NANO_RX.test(t) && /\b(reset|restart|reboot|led|blink|blinking|lights|running|not running|does nothing|nothing happens)\b/.test(t),
+      run: () => answer('After flashing, the Nano <b>restarts by itself</b> and runs the new program. 🔄 The little <b>L</b> LED blinks quickly while the bootloader starts, then the program takes over.<br><br>If nothing seems to happen, check the wiring sheet (Wiring button on the card), then open the <b>serial monitor</b>: opening it resets the Nano, so you see the program start from the beginning.') },
+    { id: 'bootloader', test: (t) => ['bootloader', 'boot loader', '57600', 'stk500'].some((k) => has(t, k))
+        || (ctx.nano && ['did not answer', 'didn\'t answer', 'didnt answer', 'not answer', 'not answering', 'not responding', 'no answer', 'lost sync', 'out of sync', 'not in sync', 'refused'].some((k) => has(t, k))),
+      run: () => answer('The <b>Bootloader</b> setting is in the <b>Connection</b> panel when the Arduino Nano is picked. 🔁<ul>'
+        + '<li><b>Auto</b> (default): tries the new bootloader, then the old one. Start here.</li>'
+        + '<li><b>New (115200)</b>: genuine Arduino Nanos and newer clones.</li>'
+        + '<li><b>Old (57600)</b>: most clone Nanos. In the Arduino IDE this is "ATmega328P (Old Bootloader)".</li></ul>'
+        + 'If the Nano <b>did not answer</b>:<ol><li>Pick <b>Old (57600)</b> and press Try again.</li><li>Close the Arduino IDE and any serial monitor.</li><li>Use another data cable or USB port.</li><li>Still stuck? Press the Nano\'s <b>RESET</b> button just as you press Flash.</li></ol>'
+        + 'Once Auto finds the right one, the flasher remembers it for that Nano.') },
+    { id: 'drivers', keys: ['driver', 'drivers', 'ch340', 'cp2102', 'cp210', 'cp210x', 'ftdi', 'usb driver', 'install driver', 'exe', 'zip'],
+      run: () => answer('Press <b>Download drivers</b> and pick your board. 💾<ul><li><b>ESP32 (Coggy)</b> → <b>CP210x</b> driver</li><li><b>Arduino Nano</b> → <b>CH340</b> driver (most clone Nanos). Genuine Nanos use FTDI, which Windows installs by itself.</li></ul>'
+        + 'Download the zip, extract it, run the installer inside, then unplug the board and plug it back in. <b>Driver Guide</b> shows every step with pictures for each board.<br><br>'
+        + `You only need this if the board doesn't show up when you press <b>Connect</b>.${ctx.nano ? ' On Windows 10 and 11 the CH340 driver is often already there.' : ''}`, [driversBtn(), driverGuideBtn()]) },
     { id: 'wiring', keys: ['wiring', 'wire', 'pin', 'pins', 'connections', 'connect sensor', 'circuit'],
       run: () => say('Every activity card has a <b>Wiring</b> button 🔧 that shows which part goes on which Coggy pin. It\'s great for showing students the connections. Want me to find an activity?', { chips: [{ label: 'Browse activities', run: showClasses }, ...MENU] }) },
     { id: 'sensor', keys: ['sensor test', 'sensor testing', 'test sensor', 'test my sensor', 'testing sensor', 'check sensor', 'sensor'],
       run: () => answer('Sensor Testing opens in a new tab, where you can check that each sensor on the kit is working. 🔬', [sensorBtn()]) },
-    { id: 'connect', keys: ['not connect', 'cannot connect', 'can\'t connect', 'cant connect', 'connection', 'no port', 'port', 'not detected', 'not showing', 'not found', 'com port', 'not recognised', 'not recognized', 'connect'],
-      run: () => answer('Let\'s get your Coggy connected. 🔌<ol><li>Use a USB <b>data</b> cable. Some cables only charge.</li><li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li><li>If no port appears, install the USB drivers below, then replug the Coggy.</li><li>Hold <b>Shift</b> while pressing Connect to see every port.</li><li>Close any other app using the port, such as the Arduino IDE.</li></ol>', [driversBtn()]) },
-    { id: 'failed', keys: ['failed', 'fail', 'error', 'stuck', 'timeout', 'timed out', 'broke', 'not working', 'problem', 'issue'],
-      run: () => answer('If a flash fails partway: 🛠️<ol><li>Lower the <b>Transfer speed</b> in the Board panel to 115200.</li><li>Try another USB port or cable.</li><li>Hold the <b>BOOT</b> button on the Coggy while pressing Flash.</li><li>Tick <b>Erase the whole flash first</b> and try again.</li></ol>If the Coggy isn\'t detected at all, ask me "Coggy not connecting".') },
+    { id: 'connect', keys: ['not connect', 'cannot connect', 'can\'t connect', 'cant connect', 'connection', 'no port', 'port', 'not detected', 'not showing', 'not found', 'com port', 'not recognised', 'not recognized', 'connect', 'access denied', 'busy', 'in use', 'failed to open'],
+      run: () => ctx.nano ? answer('Let\'s get your Arduino Nano connected. 🔌<ol>'
+        + '<li>Make sure <b>Arduino Nano</b> is picked under <b>Choose your board</b>.</li>'
+        + '<li>Use a mini-USB <b>data</b> cable. Some cables only charge.</li>'
+        + '<li>Close the <b>Arduino IDE</b>, its serial monitor and any other app using the port. "Access denied" or "port busy" means another program has it.</li>'
+        + '<li>In the pop-up, pick <b>USB-SERIAL CH340</b> (clone) or <b>FT232R USB UART</b> (genuine).</li>'
+        + '<li>If no port appears, install the <b>CH340</b> driver below, then replug the Nano. Hold <b>Shift</b> while pressing Connect to see every port.</li>'
+        + '<li>Connected but it <b>did not answer</b>? Set <b>Bootloader</b> to <b>Old (57600)</b>.</li>'
+        + '<li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li></ol>', [driversBtn(), switchBtn('nano')]) : answer('Let\'s get your Coggy connected. 🔌<ol><li>Use a USB <b>data</b> cable. Some cables only charge.</li><li>Use <b>Chrome</b> or <b>Edge</b> on a computer.</li><li>If no port appears, install the USB drivers below, then replug the Coggy.</li><li>Hold <b>Shift</b> while pressing Connect to see every port.</li><li>Close any other app using the port, such as the Arduino IDE.</li></ol>', [driversBtn()]) },
+    { id: 'failed', keys: ['failed', 'fail', 'error', 'stuck', 'timeout', 'timed out', 'broke', 'not working', 'problem', 'issue', 'check failed', 'verify', 'verification'],
+      run: () => ctx.nano ? answer('If flashing the Nano fails: 🛠️<ol>'
+        + '<li>Press <b>Try again</b>. One retry often fixes it.</li>'
+        + '<li><b>"Did not answer"</b>: set <b>Bootloader</b> to <b>Old (57600)</b> in the Connection panel.</li>'
+        + '<li>Close the Arduino IDE and any serial monitor.</li>'
+        + '<li><b>"Stopped answering partway"</b> or <b>"Check failed"</b>: try another USB cable or port, and unplug anything wired to pins <b>D0/D1</b> while flashing.</li>'
+        + '<li><b>"Too big"</b>: use the plain <code>.hex</code>, not <code>with_bootloader.hex</code>.</li>'
+        + '<li>Still stuck? Press the Nano\'s <b>RESET</b> button just as you press Flash.</li></ol>'
+        + 'If the Nano isn\'t detected at all, ask me "Nano not connecting".') : answer('If a flash fails partway: 🛠️<ol><li>Lower the <b>Transfer speed</b> in the Board panel to 115200.</li><li>Try another USB port or cable.</li><li>Hold the <b>BOOT</b> button on the Coggy while pressing Flash.</li><li>Tick <b>Erase the whole flash first</b> and try again.</li></ol>If the Coggy isn\'t detected at all, ask me "Coggy not connecting".') },
     { id: 'nocode', keys: ['no code', 'oh no', 'not uploaded', 'missing', 'no program', 'program not found', 'build missing'],
       run: () => answer('"No code uploaded" means the program for that activity isn\'t on the server yet for your table. Nothing is written to the Coggy, so it keeps its old program. 😊<br><br>Check you picked the right table. If it\'s still missing, ask your CognoSpace trainer to upload it.', [mailBtn()]) },
     { id: 'table', keys: ['table wise', 'universal', 'which table', 'table', 'bench', 'code type'],
       run: () => answer('Every activity card shows one of two tags:<ul><li><b>Table wise code</b>: each lab table has its own program, so pick your table (Pi, Newton, Kalam…) before flashing.</li><li><b>Universal code</b>: one program for every table, so there\'s nothing to pick. Just press Flash.</li></ul>') },
     { id: 'wifi', keys: ['wifi', 'wi-fi', 'password', 'ssid', 'credentials', 'hotspot', 'ip address'],
-      run: () => answer('IoT activities that use Wi-Fi have a <b>Wi-Fi credentials</b> button on their card. It shows the network name, password and web address for that table. 📶') },
+      run: () => ctx.nano ? answer('The <b>Arduino Nano</b> has no Wi-Fi, so Wi-Fi activities and the <b>Wi-Fi credentials</b> button only appear when the <b>ESP32</b> is picked. 📶', [switchBtn('esp32')]) : answer('IoT activities that use Wi-Fi have a <b>Wi-Fi credentials</b> button on their card. It shows the network name, password and web address for that table. 📶') },
     { id: 'browser', keys: ['browser', 'chrome', 'edge', 'firefox', 'safari', 'mobile', 'phone', 'tablet', 'ipad', 'web serial', 'opera'],
       run: () => answer('Coggy Flasher works in <b>Chrome</b>, <b>Edge</b> or <b>Opera</b> on a Windows, Mac, Linux or Chromebook computer. 💻 Phones, tablets, Firefox and Safari can\'t talk to USB boards from a web page.') },
     { id: 'serial', keys: ['serial monitor', 'serial', 'monitor', 'baud', 'output'],
-      run: () => answer('After flashing, press <b>Open serial monitor</b> in the success pop-up, or use the console on the flasher page, to see what the Coggy prints. 📟') },
+      run: () => answer(`After flashing, press <b>Open serial monitor</b> in the success pop-up, or use the console on the flasher page, to see what the ${ctx.nano ? 'Nano' : 'Coggy'} prints. 📟${ctx.nano ? '<br><br>On the Nano, opening the monitor <b>resets</b> the board, so the program starts again from the beginning. Match the speed to the <code>Serial.begin()</code> in the sketch (usually 9600 or 115200).' : ''}`) },
     { id: 'disconnect', keys: ['disconnect', 'unplug', 'remove', 'eject'],
-      run: () => answer('Press <b>Disconnect Coggy</b> in the success pop-up after flashing, then unplug the cable. The Coggy keeps running its new program. ✅') },
+      run: () => { const d = ctx.nano ? 'Nano' : 'Coggy'; return answer(`Press <b>Disconnect ${d}</b> in the success pop-up after flashing, then unplug the cable. The ${d} keeps running its new program. ✅`); } },
     { id: 'ready', keys: ['ready to flash', 'ready', 'available', 'availability', 'avaiable', 'which activities', 'what activities', 'what all activities', 'code available', 'is code'],
-      run: () => readyStart() },
+      run: (t) => { boardFromQ(t); return readyStart(); } },
     { id: 'flash', keys: ['how to flash', 'flash', 'upload code', 'upload program', 'how to use', 'steps', 'burn', 'program the', 'install code', 'start'],
-      run: () => answer('Flashing a Coggy takes less than 2 minutes: ⚡' + STEPS, [flasherBtn()]) },
+      run: () => ctx.nano
+        ? answer('Flashing an <b>Arduino Nano</b> takes about a minute: ⚡' + NANO_STEPS + 'Want me to show you on the screen? Ask me to <b>walk you through it</b>.',
+          [switchBtn('nano'), { label: 'Walk me through it', run: () => { userSays('Walk me through it'); nanoWalk(); }, icon: 'guide' }, flasherBtn()])
+        : answer('Flashing a Coggy takes less than 2 minutes: ⚡' + STEPS, [flasherBtn()]) },
     { id: 'browse', keys: ['browse', 'activity', 'activities', 'list', 'class', 'grade', 'module', 'project', 'projects', 'experiment'],
-      run: () => showClasses() },
+      run: (t) => { boardFromQ(t); return showClasses(); } },
+    { id: 'nano', test: (t) => NANO_RX.test(t),
+      run: () => say(`The flasher works with the <b>Arduino Nano</b> (ATmega328P) as well as the ESP32 Coggy. 🔷 ${isNanoBoard() ? 'It\'s picked right now.' : 'Pick <b>Arduino Nano</b> under <b>Choose your board</b> to use it.'}<br><br>What would you like to know?`,
+        { actions: [switchBtn('nano')], chips: NANO_CHIPS }) },
     { id: 'coggy', keys: ['coggy', 'board', 'esp32', 'what is coggy'],
       run: () => answer(`${C.aboutCoggy || ''} 🤖`, [flasherBtn()]) },
     { id: 'cognospace', keys: ['cognospace', 'cogno', 'company', 'organisation', 'organization', 'about you', 'about us'],
@@ -527,8 +655,9 @@
     const words = t.trim().split(' ').filter((w) => w.length > 2 && !STOP.has(w));
     if (!words.length) return [];
     return activities().map((a) => {
-      const hay = norm(a.name + ' ' + (a.components || []).join(' ')).trim();
-      const nameHits = words.filter((w) => norm(a.name).includes(w)).length;
+      const allNames = [a.name, ...Object.values(a.names || {})].join(' ');
+      const hay = norm(allNames + ' ' + (a.components || []).join(' ')).trim();
+      const nameHits = words.filter((w) => norm(allNames).includes(w)).length;
       const hits = words.filter((w) => hay.includes(w)).length;
       return { a, score: nameHits * 2 + hits };
     }).filter((x) => x.score >= 2).sort((x, y) => y.score - x.score).slice(0, 6).map((x) => x.a);
@@ -539,6 +668,8 @@
     if (!text || busy) return;
     userSays(text);
     const t = norm(text);
+    // about the Nano if it says so, or if the Nano is picked and the question doesn't name the ESP32
+    ctx.nano = NANO_RX.test(t) || (isNanoBoard() && !ESP_RX.test(t));
 
     // 1. an activity code, e.g. CS-G03-A01 or g3 a1
     const codeM = text.toUpperCase().replace(/\s+/g, '').match(/CS-?(G\d{2}|ER)-?(AI|A)(\d{2})/);
@@ -573,7 +704,7 @@
 
     // 5. built-in topics
     for (const it of INTENTS) {
-      if (it.keys.some((k) => it.whole ? t.startsWith(' ' + k + ' ') && t.trim().split(' ').length <= 3 : has(t, k))) return it.run();
+      if (it.test ? it.test(t) : it.keys.some((k) => it.whole ? t.startsWith(' ' + k + ' ') && t.trim().split(' ').length <= 3 : has(t, k))) return it.run(t);
     }
 
     if (named.length) {
@@ -608,7 +739,7 @@
     const hour = new Date().getHours();
     const hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
     say(`${hi}! 👋 I'm <b>${NAME}</b>, your Coggy Flasher guide.`)
-      .then(() => say('I can help you flash a Coggy, find an activity for your class, download drivers, open Sensor Testing, or tell you about CognoSpace. What do you need?', { chips: MENU }));
+      .then(() => say('I can help you flash a Coggy or an <b>Arduino Nano</b>, find an activity for your class, download drivers, open Sensor Testing, or tell you about CognoSpace. What do you need?', { chips: MENU }));
   }
 
   /* keep scrolling inside the chat: at the top or bottom of the log the page stays put */
