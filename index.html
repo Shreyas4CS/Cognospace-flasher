@@ -61,9 +61,9 @@
       <!-- Sensor Testing: replace the href below with the real page's address -->
       <a class="navbtn navbtn--sensor" id="navSensor" href="https://cogno-space-ide.vercel.app/" target="_blank" rel="noopener" title="Open the sensor testing page in a new tab">
         <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Sensor Testing</span></a>
-      <!-- Drivers: put the zip at assets/coggy-drivers.zip (or change both names below) -->
-      <a class="navbtn navbtn--drivers" id="navDrivers" href="assets/coggy-drivers.zip" download="coggy-drivers.zip" title="Download the USB drivers for Windows">
-        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Drivers</span></a>
+      <!-- Drivers: opens a pop-up to pick ESP32 (CP210x) or Nano (CH340); the files are set in #driverPick below -->
+      <button class="navbtn navbtn--drivers" id="navDrivers" type="button" title="Download the USB drivers for Windows">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Drivers</span></button>
       <!-- Driver guide: opens assets/coggy-driver-guide.pdf in a pop-up viewer -->
       <button class="navbtn navbtn--guide" id="navDriverGuide" type="button" data-pdf="assets/coggy-driver-guide.pdf" title="How to install the USB drivers, step by step">
         <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Driver Guide</span></button>
@@ -568,6 +568,30 @@
     </div>
     <div class="modal__foot">
       <button class="btn btn--brand" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DRIVER PICKER ==================== -->
+<!-- ESP32 boards use the CP210x chip, Nano boards use the CH340 chip.
+     To change a file, edit both its href and its download name. -->
+<div class="modal drvpick" id="driverPick" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="driverPickTitle">
+    <div class="modal__head">
+      <div>
+        <h2 id="driverPickTitle">Which board do you have?</h2>
+        <p>Pick your board and its USB driver downloads.</p>
+      </div>
+      <button class="modal__x" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="drvpick__row">
+        <a class="drvpick__opt" href="assets/coggy-drivers.zip" download="cp210x-driver.zip">
+          <span class="drvpick__name">ESP32</span><small class="drvpick__chip">CP210x</small></a>
+        <a class="drvpick__opt" href="assets/ch340-driver.zip" download="ch340-driver.zip">
+          <span class="drvpick__name">Nano</span><small class="drvpick__chip">CH340</small></a>
+      </div>
     </div>
   </div>
 </div>

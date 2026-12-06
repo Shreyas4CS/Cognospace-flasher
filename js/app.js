@@ -665,6 +665,24 @@ function wireGuide() {
   });
 }
 
+/* ---------- driver picker: ESP32 (CP210x) or Nano (CH340) ---------- */
+function wireDriverPick() {
+  const btn = $('#navDrivers'), m = $('#driverPick');
+  if (!btn || !m) return;
+  const open = () => {
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    m.querySelector('.drvpick__opt')?.focus();
+  };
+  const close = () => { m.hidden = true; document.body.style.overflow = ''; btn.focus(); };
+  btn.addEventListener('click', open);
+  m.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) close();
+    else if (e.target.closest('.drvpick__opt')) setTimeout(close, 150); // let the download start
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+}
+
 /* ---------- driver guide PDF viewer ---------- */
 function wireDriverGuide() {
   const btn = $('#navDriverGuide'), m = $('#driverGuide');
@@ -2806,6 +2824,7 @@ function setupMotion() {
 
   wireDrop();
   wireGuide();
+  wireDriverPick();
   wireDriverGuide();
   wireModals();
   wireMissModal();

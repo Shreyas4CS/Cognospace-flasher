@@ -388,6 +388,17 @@ p{max-width:68ch}
   .pdfview__acts .btn span{display:none}
 }
 
+/* driver picker */
+.drvpick .modal__box{width:min(460px,100%)}
+.drvpick__row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.drvpick__opt{display:flex;align-items:baseline;justify-content:center;gap:.5rem;padding:1.1rem 1rem;
+  border:1px solid color-mix(in srgb,#0d9488 40%,transparent);border-radius:var(--r-lg,12px);
+  background:color-mix(in srgb,#0d9488 8%,var(--surface));color:#0f766e;text-decoration:none;
+  transition:background 150ms,transform 150ms}
+.drvpick__opt:hover{background:color-mix(in srgb,#0d9488 16%,var(--surface));transform:translateY(-1px)}
+.drvpick__name{font-size:var(--t-lg);font-weight:700}
+.drvpick__chip{font-size:var(--t-xs);color:var(--text-3)}
+[data-theme="dark"] .drvpick__opt{color:#5eead4}
 .guide__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.5rem}
 .guide__row{display:flex;align-items:center;gap:.7rem;padding:.6rem .75rem;
   border:1px solid var(--border-soft);border-radius:var(--r-md);background:var(--surface-2)}
