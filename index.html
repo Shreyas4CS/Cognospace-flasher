@@ -64,8 +64,8 @@
       <!-- Drivers: opens a pop-up to pick ESP32 (CP210x) or Nano (CH340); the files are set in #driverPick below -->
       <button class="navbtn navbtn--drivers" id="navDrivers" type="button" title="Download the USB drivers for Windows">
         <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Drivers</span></button>
-      <!-- Driver guide: opens assets/coggy-driver-guide.pdf in a pop-up viewer -->
-      <button class="navbtn navbtn--guide" id="navDriverGuide" type="button" data-pdf="assets/coggy-driver-guide.pdf" title="How to install the USB drivers, step by step">
+      <!-- Driver guide: asks ESP32 or Nano, then opens that PDF (set in #guidePick below) -->
+      <button class="navbtn navbtn--guide" id="navDriverGuide" type="button" title="How to install the USB drivers, step by step">
         <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Driver Guide</span></button>
       <button class="navbtn navbtn--connect" id="navConnect" type="button" title="Plug in the Coggy, then press Connect">
         <svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><span>Connect Coggy</span></button>
@@ -591,6 +591,30 @@
           <span class="drvpick__name">ESP32</span><small class="drvpick__chip">CP210x</small></a>
         <a class="drvpick__opt" style="--dc:#0E9AA7" href="assets/ch340-driver.zip" download="ch340-driver.zip">
           <span class="drvpick__name">Nano</span><small class="drvpick__chip">CH340</small></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DRIVER GUIDE PICKER ==================== -->
+<!-- Driver Guide button: pick a board, then its PDF opens in the viewer below.
+     To change a guide, edit its data-pdf. -->
+<div class="modal drvpick" id="guidePick" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="guidePickTitle">
+    <div class="modal__head">
+      <div>
+        <h2 id="guidePickTitle">Which board do you have?</h2>
+        <p>Pick your board to open its driver install guide.</p>
+      </div>
+      <button class="modal__x" type="button" data-close aria-label="Close">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="drvpick__row">
+        <button class="drvpick__opt" type="button" style="--dc:#F5821E" data-pdf="assets/coggy-driver-guide.pdf" data-title="ESP32 driver install guide (CP210x)">
+          <span class="drvpick__name">ESP32</span><small class="drvpick__chip">CP210x</small></button>
+        <button class="drvpick__opt" type="button" style="--dc:#0E9AA7" data-pdf="assets/nano-driver-guide.pdf" data-title="Nano driver install guide (CH340)">
+          <span class="drvpick__name">Nano</span><small class="drvpick__chip">CH340</small></button>
       </div>
     </div>
   </div>

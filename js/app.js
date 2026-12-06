@@ -693,24 +693,41 @@ function wireDriverPick() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
 }
 
-/* ---------- driver guide PDF viewer ---------- */
+/* ---------- driver guide: pick a board, then its PDF opens in the viewer ---------- */
 function wireDriverGuide() {
-  const btn = $('#navDriverGuide'), m = $('#driverGuide');
-  if (!btn || !m) return;
-  const pdf = btn.dataset.pdf;
-  $('#driverGuideOpen').href = pdf;
-  $('#driverGuideDl').href = pdf;
-  const open = () => {
+  const btn = $('#navDriverGuide'), pick = $('#guidePick'), m = $('#driverGuide');
+  if (!btn || !pick || !m) return;
+  const lock = () => { document.body.style.overflow = 'hidden'; };
+  const unlock = () => { document.body.style.overflow = ''; btn.focus(); };
+
+  const openPick = () => { pick.hidden = false; lock(); pick.querySelector('.drvpick__opt')?.focus(); };
+  const closePick = () => { pick.hidden = true; unlock(); };
+
+  const openPdf = (pdf, title) => {
     const f = $('#driverGuideFrame');
-    if (!f.getAttribute('src')) f.src = pdf + '#view=FitH';
+    if (f.dataset.pdf !== pdf) { f.src = pdf + '#view=FitH'; f.dataset.pdf = pdf; }
+    $('#driverGuideOpen').href = pdf;
+    $('#driverGuideDl').href = pdf;
+    $('#driverGuideDl').setAttribute('download', pdf.split('/').pop());
+    $('#driverGuideTitle').textContent = title || 'USB driver install guide';
+    pick.hidden = true;
     m.hidden = false;
-    document.body.style.overflow = 'hidden';
+    lock();
     m.querySelector('.modal__x')?.focus();
   };
-  const close = () => { m.hidden = true; document.body.style.overflow = ''; btn.focus(); };
-  btn.addEventListener('click', open);
-  m.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+  const closePdf = () => { m.hidden = true; unlock(); };
+
+  btn.addEventListener('click', openPick);
+  pick.addEventListener('click', (e) => {
+    const opt = e.target.closest('.drvpick__opt');
+    if (opt) openPdf(opt.dataset.pdf, opt.dataset.title);
+    else if (e.target.closest('[data-close]')) closePick();
+  });
+  m.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closePdf(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    if (!m.hidden) closePdf(); else if (!pick.hidden) closePick();
+  });
 }
 
 /* ---------- full audit ---------- */

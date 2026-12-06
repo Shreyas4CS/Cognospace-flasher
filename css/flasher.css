@@ -391,7 +391,7 @@ p{max-width:68ch}
 /* driver picker */
 .drvpick .modal__box{width:min(460px,100%)}
 .drvpick__row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
-.drvpick__opt{display:flex;align-items:baseline;justify-content:center;gap:.5rem;padding:1.1rem 1rem;
+.drvpick__opt{font:inherit;cursor:pointer;display:flex;align-items:baseline;justify-content:center;gap:.5rem;padding:1.1rem 1rem;
   --dc:#0d9488;border:1px solid color-mix(in srgb,var(--dc) 45%,transparent);border-radius:var(--r-lg,12px);
   background:color-mix(in srgb,var(--dc) 9%,var(--surface));color:color-mix(in srgb,var(--dc) 80%,#000);text-decoration:none;
   transition:background 150ms,transform 150ms}

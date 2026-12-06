@@ -27,10 +27,9 @@
 
   /* ---------- links shared with the navbar ---------- */
   const navLink = (id) => document.getElementById(id);
-  const driversBtn = () => {
-    const a = navLink('navDrivers');
-    return a ? { label: 'Download drivers', href: a.getAttribute('href'), download: a.getAttribute('download') || true, icon: 'down' } : null;
-  };
+  /* the navbar Drivers button opens the ESP32 / Nano picker, so reuse it */
+  const driversBtn = () => navLink('navDrivers')
+    ? { label: 'Download drivers', run: () => navLink('navDrivers').click(), icon: 'down' } : null;
   const driverGuideBtn = () => navLink('navDriverGuide')
     ? { label: 'Open install guide', run: () => navLink('navDriverGuide').click(), icon: 'guide' } : null;
   const sensorBtn = () => {
