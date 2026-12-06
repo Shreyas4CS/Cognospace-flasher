@@ -78,6 +78,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-A01",
           name: "Traffic Signals",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -87,6 +88,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-A02",
           name: "Music LEDs",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -96,6 +98,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-A03",
           name: "Digital Dice",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -105,6 +108,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-A04",
           name: "2 Way Switch",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -114,6 +118,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-A05",
           name: "Door Bell",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -123,6 +128,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-AI01",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -133,6 +139,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-AI02",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -143,6 +150,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-AI03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -153,6 +161,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -163,6 +172,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G03-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -182,6 +192,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-A01",
           name: "Timer & Stopwatch",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -191,6 +202,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-A02",
           name: "Digital Measuring Tape",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -200,6 +212,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-A03",
           name: "Rain Detection",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -209,6 +222,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-A04",
           name: "Cognojump Game",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -218,6 +232,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-A05",
           name: "Weather Station",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -227,6 +242,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-AI01",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -237,6 +253,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-AI02",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -247,6 +264,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-AI03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -257,6 +275,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -267,6 +286,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G04-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -286,6 +306,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-A01",
           name: "Automatic Gate",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -295,6 +316,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-A02",
           name: "Soil Moisture Test",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -304,6 +326,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-A03",
           name: "Motor Speed Control",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -313,6 +336,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-A04",
           name: "Calculator using OLED",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -322,6 +346,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-A05",
           name: "Smart Fan",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -332,6 +357,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-AI01",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -342,6 +368,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-AI02",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -352,6 +379,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-AI03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -362,6 +390,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -372,6 +401,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G05-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -391,6 +421,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-A01",
           name: "Automatic Rain Hanger",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -400,6 +431,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-A02",
           name: "Secure Home",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -409,6 +441,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-A03",
           name: "Smart Light",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -418,6 +451,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-A04",
           name: "Wireless Notice Board",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -428,6 +462,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-A05",
           name: "Visitor Counter",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -437,6 +472,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-AI01",
           name: "Introduction to AI",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "1.0.0",
@@ -450,6 +486,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-AI02",
           name: "Introduction to Data and Visualization",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "1.0.0",
@@ -463,6 +500,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-AI03",
           name: "How Instagram uses AI",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -476,6 +514,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -486,6 +525,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G06-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -505,6 +545,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-A01",
           name: "Smart Watering System",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -515,6 +556,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-A02",
           name: "Automatic Railway Gate",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -524,6 +566,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-A03",
           name: "Morse Code Flasher",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -537,6 +580,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-A04",
           name: "Smart Parking System",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -546,6 +590,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-A05",
           name: "ADAS Car",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -555,6 +600,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-AI01",
           name: "Structured vs Unstructured Data",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "1.0.0",
@@ -568,6 +614,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-AI02",
           name: "Supervised vs Unsupervised Machine Learning",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "1.0.0",
@@ -577,6 +624,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-AI03",
           name: "How Weather.com Forecasts Weather?",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "1.0.0",
@@ -590,6 +638,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-AI04",
           name: "How Amazon Uses Data for Sales Forecast?",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -603,6 +652,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G07-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -622,6 +672,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A01",
           name: "Basics of Robotics",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -645,6 +696,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A03",
           name: "Human Following Robot",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -654,6 +706,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A04",
           name: "Bluetooth Controlled Robot",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -664,6 +717,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A05",
           name: "Perseverance Rover - Bluetooth",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -674,6 +728,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A06",
           name: "Introduction to Automation/IoT",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -687,6 +742,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A07",
           name: "Home Automation",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -700,6 +756,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A08",
           name: "Automatic Street Lights",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -713,6 +770,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A09",
           name: "Sensor Integration to Thingspeak",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -726,6 +784,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A10",
           name: "Weather Monitoring using Webserver",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -739,6 +798,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-AI01",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -749,6 +809,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-AI02",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -759,6 +820,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-AI03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -769,6 +831,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -779,6 +842,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -798,6 +862,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A01",
           name: "Basics of Robotics",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -807,6 +872,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A02",
           name: "Obstacle Avoiding Robot",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -816,6 +882,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A03",
           name: "Edge Avoiding Robot",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "universal",
           version: "1.0.0",
@@ -825,6 +892,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A04",
           name: "Robotic Arm",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -838,6 +906,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A05",
           name: "Perseverance Rover - Wifi",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",
@@ -851,6 +920,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A06",
           name: "Introduction to Automation/IoT",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -864,6 +934,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A07",
           name: "Home Monitoring using Webserver",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -877,6 +948,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A08",
           name: "Weather Station using Thingspeak",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -890,6 +962,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A09",
           name: "Smart Agriculture Monitoring",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -903,6 +976,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-A10",
           name: "WiFi-Rover",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "IoT/Automation",
           codeType: "table",
           version: "1.0.0",
@@ -916,6 +990,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-AI01",
           name: "Data Preparation for AI/ML",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -929,6 +1004,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-AI02",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -939,6 +1015,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-AI03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -949,6 +1026,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-AI04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -959,6 +1037,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G09-AI05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "AI",
           codeType: "table",
           version: "0.0.0",
@@ -980,6 +1059,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A01",
           name: "Mechatronics kit Testing",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "universal",
           version: "3",
@@ -989,6 +1069,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A02",
           name: "coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "table",
           version: "1.0.0",
@@ -999,6 +1080,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A03",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "table",
           version: "1.0.0",
@@ -1009,6 +1091,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A04",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "table",
           version: "1.0.0",
@@ -1019,6 +1102,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A05",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "table",
           version: "1.0.0",
@@ -1029,6 +1113,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-ER-A06",
           name: "Coming soon",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
           codeType: "table",
           version: "1.0.0",
