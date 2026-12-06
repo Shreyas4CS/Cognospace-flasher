@@ -31,6 +31,15 @@
                  Leave it out = every board in js/settings.js.
                  ["esp32"] = ESP32 only (e.g. anything that needs Wi-Fi).
                  ["nano"]  = Arduino Nano only.
+     names       OPTIONAL. A different name on one board, e.g.
+                   names: { nano: "Robot Arm Basics" },
+                 The board without an entry uses  name.
+     descriptions OPTIONAL. Same idea for the description:
+                   descriptions: { nano: "..." },
+     esp32 / nano OPTIONAL. false hides just this one activity on that board:
+                   nano: false,
+                 (Whole modules, like AI on the Nano, are switched off in
+                 js/settings.js under BOARDS -> modules.)
      soon        OPTIONAL. true = greyed-out "placeholder" card, cannot flash.
      wifiDetails OPTIONAL. true shows a "Wi-Fi credentials" button (ESP32 only,
                  table wise activities only) with ssid / password / ip below.
@@ -49,6 +58,8 @@
         version: "1.0.0",
         description: "What the students build, in one line.",
         components: ["CognoSpace Mechatronics Kit"],
+        // names: { nano: "Name on the Nano" },  // remove the // if the Nano name differs
+        // nano: false,                // remove the // to hide it on the Nano
         // boards: ["esp32"],          // remove the // to limit it to one board
         // soon: true,                 // remove the // while firmware is missing
       },
@@ -620,6 +631,7 @@ window.COGGY_CATALOGUE = {
         {
           code: "CS-G08-A02",
           name: "Gripper",
+          // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Mechatronics",
           codeType: "table",
           version: "1.0.0",

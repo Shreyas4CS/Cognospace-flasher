@@ -30,6 +30,9 @@
      wifi      false hides the Wi-Fi credentials button for this board
      usbVendors USB adapter IDs shown in the port picker (hold Shift to see all)
      color     accent colour of the picker card
+     modules   which modules (catalogue "category") this board shows.
+               true = shown, false = hidden for this board.
+               A module not listed here is shown.
    -------------------------------------------------------------------------- */
 window.COGGY_BOARDS = [
   {
@@ -45,6 +48,12 @@ window.COGGY_BOARDS = [
     wifi: true,
     usbVendors: [0x1a86, 0x10c4, 0x0403, 0x303a],   // CH340 · CP210x · FTDI · Espressif USB
     color: '#F5821E',
+    modules: {
+      'Mechatronics':       true,
+      'IoT/Automation':     true,
+      'AI':                 true,
+      'Educator Resources': true,
+    },
   },
   {
     id: 'nano',
@@ -60,6 +69,12 @@ window.COGGY_BOARDS = [
     wifi: false,
     usbVendors: [0x1a86, 0x0403, 0x2341, 0x10c4],   // CH340 · FTDI · Arduino · CP210x
     color: '#0E9AA7',
+    modules: {
+      'Mechatronics':       true,
+      'IoT/Automation':     false,   // no Automation code for the Nano
+      'AI':                 false,   // no AI code for the Nano
+      'Educator Resources': true,
+    },
   },
 ];
 

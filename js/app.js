@@ -152,9 +152,15 @@ const state = {
 /* "grade-03" for 3, "grade-resources" for "resources" */
 const gradeFolder = (g) => /^\d+$/.test(String(g)) ? `grade-${String(g).padStart(2, '0')}` : `grade-${g}`;
 
-/* Which boards an activity has firmware for. No "boards" list = every board. */
-const supports = (a, boardId = state.board) =>
-  !Array.isArray(a?.boards) || !a.boards.length || a.boards.includes(boardId);
+/* Which boards an activity has firmware for. No "boards" list = every board.
+   Also hidden when its module is switched off for the board (BOARDS -> modules
+   in js/settings.js), or when the activity says  nano: false  /  esp32: false. */
+const supports = (a, boardId = state.board) => {
+  if (!a) return false;
+  if (a[boardId] === false) return false;
+  if (BOARDS[boardId]?.modules?.[a.category] === false) return false;
+  return !Array.isArray(a.boards) || !a.boards.length || a.boards.includes(boardId);
+};
 
 /* The firmware files of an activity on a board, {table} still in the path.
    Normally one file built from FIRMWARE_PATH; "parts" in the catalogue can
@@ -326,7 +332,9 @@ state.catalog.grades.forEach((g) => { if (!Array.isArray(g.activities)) g.activi
 
 /* every activity, whatever the board */
 const allActivities = () => state.catalog.grades.flatMap((g) =>
-  g.activities.map((a) => ({ ...a, grade: g.grade, label: g.label, color: g.color, gradeTitle: g.title })));
+  g.activities.map((a) => ({ ...a, grade: g.grade, label: g.label, color: g.color, gradeTitle: g.title,
+    name: a.names?.[state.board] || a.name,                       // per-board name, if given
+    description: a.descriptions?.[state.board] || a.description })));
 /* the activities that have firmware for the board picked right now */
 const shelf = () => allActivities().filter((a) => supports(a));
 const shelfOf = (g) => g.activities.filter((a) => supports(a));
@@ -357,7 +365,7 @@ function renderHomeGrades() {
 function railTags(g) {
   const short = { 'IoT/Automation': 'IoT', 'Educator Resources': 'For teachers' };
   const seen = [];
-  for (const a of g.activities) {
+  for (const a of shelfOf(g)) {          // only modules this board has
     const c = a.category;
     if (!c || /^universal$/i.test(c)) continue;
     const t = short[c] || c;
@@ -407,9 +415,11 @@ function renderRail() {
 }
 
 function renderCategories() {
-  const cats = [...new Set(allActivities().map((a) => a.category).filter(Boolean))].sort();
+  const cats = [...new Set(shelf().map((a) => a.category).filter(Boolean))].sort();
+  if (state.category !== 'all' && !cats.includes(state.category)) state.category = 'all';
   $('#categoryFilter').innerHTML = '<option value="all">All modules</option>' +
     cats.map((c) => `<option value="${c}">${c}</option>`).join('');
+  $('#categoryFilter').value = state.category;
 }
 
 function visible() {
@@ -870,9 +880,12 @@ async function setBoard(id) {
   if (mon.open) await monClosePort({ silent: true });
   state.board = id;
   store.set(BOARD_KEY, id);
-  const keep = state.selected && supports(state.selected) ? state.selected : null;
+  /* re-read it from the shelf so it picks up this board's name */
+  const keep = state.selected && supports(state.selected)
+    ? shelf().find((a) => a.code === state.selected.code) || null : null;
   clearSelection();
   paintBoard();
+  renderCategories();
   renderRail();
   renderCards();
   if (keep) select(keep); else { renderTables(); updateFlashButton(); }
@@ -1559,7 +1572,7 @@ function activityMatches(raw) {
   const q = raw.trim().toLowerCase();
   if (!q) return [];
   return allActivities().filter((a) =>
-    [a.code, a.name, a.description, a.category, a.label, ...(a.components || [])]
+    [a.code, a.name, a.description, a.category, a.label, ...(a.components || []), ...Object.values(a.names || {})]
       .join(' ').toLowerCase().includes(q)
   ).slice(0, 8);
 }
