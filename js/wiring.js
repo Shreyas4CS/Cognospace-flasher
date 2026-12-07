@@ -726,5 +726,83 @@ window.COGGY_WIRING_NANO = {
     note: 'Unplug the HC-05 TXD and RXD while flashing. A 1k / 2k divider on RXD is recommended; pairing PIN 1234 or 0000. Use any Bluetooth serial app at 9600 baud: 16-40 sets the temperature, ON / OFF, AUTO, ? for status. Green = fan on, red = off, yellow = manual.',
   },
 
+  /* ---------------- Class 7 ---------------- */
+  'CS-G07-A01': {   // G7_SmartWaterPlant_Nano
+    pins: [
+      { part: 'HC-05 Bluetooth', lead: 'TXD', pin: 'RX (D0)', kind: 'wireless' },
+      { part: 'HC-05 Bluetooth', lead: 'RXD', pin: 'TX (D1)', kind: 'wireless' },
+      { part: 'Soil Moisture Sensor', lead: 'DO', pin: 'D2', kind: 'input' },
+      { part: 'Water Pump (M1)', lead: 'DIR1',   pin: 'D4', kind: 'motor' },
+      { part: 'Water Pump (M1)', lead: 'SPEED1', pin: 'D5', kind: 'pwm' },
+      { part: 'Water Pump (M2)', lead: 'DIR2',   pin: 'D7', kind: 'motor' },
+      { part: 'Water Pump (M2)', lead: 'SPEED2', pin: 'D6', kind: 'pwm' },
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Unplug the HC-05 TXD and RXD while flashing (1k / 2k divider on RXD recommended, PIN 1234 or 0000). Soil DO reads LOW when moist. Bluetooth app at 9600 baud: ON/P, OFF/S, AUTO/A, MANUAL/M or ?. Green = moist, red = dry, yellow = MANUAL.',
+  },
+  'CS-G07-A02': {   // G7_SmartRailwayGate_Nano
+    pins: [
+      { part: 'IR Start Sensor', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'IR End Sensor',   lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Servo (gate)', lead: 'Signal', pin: 'A0', kind: 'pwm' },
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'IR sensors read LOW when a train is seen; servo and sensors VCC to 5V. The gate closes when either sensor sees a train and opens when both are clear. Green = no train; red and yellow flash with the buzzer.',
+  },
+  'CS-G07-A03': {   // G7_MorseTransmitter_Nano
+    pins: [
+      { part: 'HC-05 Bluetooth', lead: 'TXD', pin: 'RX (D0)', kind: 'wireless' },
+      { part: 'HC-05 Bluetooth', lead: 'RXD', pin: 'TX (D1)', kind: 'wireless' },
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Unplug the HC-05 TXD and RXD while flashing (1k / 2k divider on RXD recommended, PIN 1234 or 0000). Type A-Z, 0-9 and spaces (up to 60) in a Bluetooth app at 9600 baud. Yellow = dot, red = dash, green = ready.',
+  },
+  'CS-G07-A04': {   // G7_SmartParking_Nano
+    pins: [
+      { part: 'IR Entry Sensor', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'IR Exit Sensor',  lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Servo (gate)', lead: 'Signal', pin: 'A0', kind: 'pwm' },
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'IR sensors read LOW when a car is seen; servo and sensors VCC to 5V. Counts cars in 6 slots; the gate opens for 3 s when a car enters and a slot is free. Green = slots free, red = full, yellow = gate open.',
+  },
+  'CS-G07-A05': {   // G7_ADASCar_Nano
+    pins: [
+      { part: 'Ultrasonic Sensor', lead: 'TRIG', pin: 'D8',  kind: 'output' },
+      { part: 'Ultrasonic Sensor', lead: 'ECHO', pin: 'D12', kind: 'input' },
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Motor (M1)', lead: 'DIR1',   pin: 'D4', kind: 'motor' },
+      { part: 'Motor (M1)', lead: 'SPEED1', pin: 'D5', kind: 'pwm' },
+      { part: 'Motor (M2)', lead: 'DIR2',   pin: 'D7', kind: 'motor' },
+      { part: 'Motor (M2)', lead: 'SPEED2', pin: 'D6', kind: 'pwm' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Ultrasonic on the ultrasonic header, OLED on the I2C header (0x3C), motors on M1 / M2. Full speed above 30 cm, 70% at 20-30 cm, 30% at 10-20 cm, stop below 10 cm. Green / yellow / red follow the distance; red and yellow flash below 10 cm.',
+  },
+
   /* To add another activity, copy a block above and change the code and pins. */
 };
