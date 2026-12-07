@@ -98,7 +98,7 @@
         <p class="hero__lede reveal" style="--d:160ms">
           Plug a Coggy into any lab computer, pick the activity code from the shelf,
           and write the firmware straight from this page. No drivers, no IDE, nothing to install.
-          Works with the ESP32 Coggy and the Arduino Nano.
+          Works with the Coggy-ESP32 and the Coggy-NANO.
         </p>
         <div class="hero__actions reveal" style="--d:240ms">
           <a class="btn btn--brand btn--lg" href="#/flash">Open the flasher</a>
@@ -127,9 +127,16 @@
         <div class="coggy-says" aria-live="polite">
           <p class="coggy-says__t"><span id="coggyLine"></span><span class="caret"></span></p>
         </div>
-        <svg class="coggy" viewBox="0 0 760 565" role="img" aria-label="Labelled isometric model of the CognoSpace Coggy board">
-        <text class="iso-title" x="380" y="34" text-anchor="middle">CognoSpace Coggy</text>
-        <text class="iso-sub" x="380" y="54" text-anchor="middle">Built-in . BLE </text>
+        <!-- The two boards take turns: Coggy-ESP32 and Coggy-NANO (js/app.js "Coggy says" switches data-show) -->
+        <svg class="coggy" id="heroBoards" data-show="esp" viewBox="0 0 760 565" role="img" aria-label="Isometric models of the Coggy-ESP32 and Coggy-NANO boards">
+        <g class="hb hb--esp">
+          <text class="iso-title" x="380" y="34" text-anchor="middle">Coggy-ESP32</text>
+          <text class="iso-sub" x="380" y="54" text-anchor="middle">ESP32 · Wi-Fi · Bluetooth (BLE) built in</text>
+        </g>
+        <g class="hb hb--nano">
+          <text class="iso-title" x="380" y="34" text-anchor="middle">Coggy-NANO</text>
+          <text class="iso-sub" x="380" y="54" text-anchor="middle">Arduino Nano · ATmega328P · motor driver on board</text>
+        </g>
         <g class="doodles" aria-hidden="true">
   <g transform="translate(24,104)"><g class="dd-sym f1" transform="scale(1.05)"><path class="dd" d="M0 0h10l4-8 8 16 8-16 8 16 4-8h10"/></g></g>
   <g transform="translate(152,84)"><g class="dd-sym f2"><path class="dd" d="M0 0h14M14-11v22M26-11v22M26 0h14"/></g></g>
@@ -155,7 +162,7 @@
 </g>
         <ellipse class="coggy-shadow" cx="380" cy="512" rx="252" ry="26"/>
         
-        <g class="coggy-lift"><g transform="translate(422.2,125.8)">
+        <g class="hb hb--esp"><g class="coggy-lift"><g transform="translate(422.2,125.8)">
         <polygon class="c-board f-a" points="-396.2,219.6 -84.5,399.5 -84.5,408.7 -396.2,228.7"/><polygon class="c-board f-b" points="311.7,170.8 -84.5,399.5 -84.5,408.7 311.7,179.9"/><polygon class="c-board f-t" points="0.0,-9.1 311.7,170.8 -84.5,399.5 -396.2,219.6"/>
         <g transform="matrix(2.6414,1.5250,-2.6414,1.5250,0,0)"><text class="silk silk--big" x="11" y="137">COGGY</text><text class="silk" x="46" y="139">www.cognospace.in</text><path class="trace-base" d="M10,136 H58 V147 H106"/><path class="trace-live" d="M10,136 H58 V147 H106"/></g>
         <polygon class="c-conn f-a" points="17.7,3.2 39.5,15.8 39.5,31.0 17.7,18.4"/><polygon class="c-conn f-b" points="54.5,7.1 39.5,15.8 39.5,31.0 54.5,22.3"/><polygon class="c-conn f-t" points="32.7,-5.5 54.5,7.1 39.5,15.8 17.7,3.2"/>
@@ -204,13 +211,152 @@
         <polygon class="c-metal f-a" points="192.3,96.1 225.0,115.0 225.0,124.1 192.3,105.2"/><polygon class="c-metal f-b" points="236.9,108.1 225.0,115.0 225.0,124.1 236.9,117.2"/><polygon class="c-metal f-t" points="204.2,89.2 236.9,108.1 225.0,115.0 192.3,96.1"/>
         <polygon class="c-btn f-a" points="235.6,142.5 248.1,149.6 248.1,155.7 235.6,148.6"/><polygon class="c-btn f-b" points="264.0,140.5 248.1,149.6 248.1,155.7 264.0,146.6"/><polygon class="c-btn f-t" points="251.5,133.3 264.0,140.5 248.1,149.6 235.6,142.5"/>
         <polygon class="c-can f-a" points="48.3,155.7 121.6,198.0 121.6,210.8 48.3,168.5"/><polygon class="c-can f-b" points="188.9,159.1 121.6,198.0 121.6,210.8 188.9,171.9"/><polygon class="c-can f-t" points="115.7,116.8 188.9,159.1 121.6,198.0 48.3,155.7"/>
-        </g></g>
+        </g></g></g>
+        <!-- Coggy-NANO: drawn from a photo of the board, same projection as the Coggy above -->
+        <g class="hb hb--nano"><g class="coggy-lift"><g transform="translate(451.2,138)">
+        <polygon class="c-board f-a" points="-406.6,225.7 -142.5,378.2 -142.5,387.3 -406.6,234.8"/><polygon class="c-board f-b" points="264.1,143.4 -142.5,378.2 -142.5,387.3 264.1,152.5"/><polygon class="c-board f-t" points="0.0,-9.1 264.1,143.4 -142.5,378.2 -406.6,225.7"/>
+        <g transform="matrix(2.6414,1.525,-2.6414,1.525,0,-9.1)"><text class="silk silk--big" x="2.4" y="123.6">COGGY</text><text class="silk silk--big" x="20.6" y="123.6">NANO</text><text class="silk" x="42.4" y="110.9">www.cognospace.in</text><text class="silk" x="93.9" y="41.2" transform="rotate(90 93.9 41.2)">CognoSpace</text><text class="silk" x="13.3" y="20.0">M3</text><text class="silk" x="13.3" y="36.4">M4</text><text class="silk" x="89.7" y="14.5">M1</text><text class="silk" x="89.7" y="29.1">M2</text><text class="silk" x="36.4" y="7.3">BAT</text><text class="silk" x="85.1" y="40.0" transform="rotate(90 85.1 40.0)">BLUETOOTH</text><text class="silk" x="6.7" y="145.5">S-3</text><text class="silk" x="24.2" y="145.5">S-2</text><text class="silk" x="41.2" y="145.5">S-A3</text><text class="silk" x="57.0" y="145.5">S-A2</text><text class="silk" x="72.7" y="145.5">S-A1</text><text class="silk" x="87.9" y="145.5">S-A0</text><text class="silk" x="42.4" y="125.5">L-10</text><text class="silk" x="60.6" y="125.5">L-11</text><text class="silk" x="78.8" y="125.5">L-13</text><text class="silk" x="0.0" y="68.5">GND +5V SCL SDA</text><path class="trace-base" d="M3.6,126.7 H98.2 V112.1"/><path class="trace-live" d="M3.6,126.7 H98.2 V112.1"/></g>
+        <polygon class="c-conn f-a" points="-57.6,14.9 -27.2,32.4 -27.2,45.4 -57.6,27.9"/><polygon class="c-conn f-b" points="0.0,16.7 -27.2,32.4 -27.2,45.4 0.0,29.7"/><polygon class="c-conn f-t" points="-30.4,-0.8 0.0,16.7 -27.2,32.4 -57.6,14.9"/>
+        <polygon class="c-conn f-a" points="36.8,30.6 65.6,47.2 65.6,60.2 36.8,43.6"/><polygon class="c-conn f-b" points="94.5,30.6 65.6,47.2 65.6,60.2 94.5,43.6"/><polygon class="c-conn f-t" points="65.6,13.9 94.5,30.6 65.6,47.2 36.8,30.6"/>
+        <polygon class="c-conn f-a" points="-100.9,39.8 -70.4,57.4 -70.4,70.4 -100.9,52.8"/><polygon class="c-conn f-b" points="-43.2,41.7 -70.4,57.4 -70.4,70.4 -43.2,54.7"/><polygon class="c-conn f-t" points="-73.6,24.1 -43.2,41.7 -70.4,57.4 -100.9,39.8"/>
+        <path class="c-capb f-a" d="M-149.7,61.6 A13.6,7.8 0 0 0 -122.5,61.6 L-122.5,91.6 A13.6,7.8 0 0 1 -149.7,91.6 Z"/><ellipse class="c-capb f-t" cx="-136.1" cy="61.6" rx="13.6" ry="7.8"/>
+        <polygon class="c-header f-a" points="-222.5,115.5 -208.1,123.8 -208.1,138.8 -222.5,130.5"/><polygon class="c-header f-b" points="-161.7,97.0 -208.1,123.8 -208.1,138.8 -161.7,112.0"/><polygon class="c-header f-t" points="-176.1,88.7 -161.7,97.0 -208.1,123.8 -222.5,115.5"/>
+        <polygon class="c-buck f-a" points="-145.7,120.9 -70.4,164.4 -70.4,168.4 -145.7,124.9"/><polygon class="c-buck f-b" points="83.2,75.6 -70.4,164.4 -70.4,168.4 83.2,79.6"/><polygon class="c-buck f-t" points="8.0,32.2 83.2,75.6 -70.4,164.4 -145.7,120.9"/>
+        <path class="c-cap f-a" d="M5.5,16.1 A21.7,12.5 0 0 0 48.9,16.1 L48.9,58.1 A21.7,12.5 0 0 1 5.5,58.1 Z"/><ellipse class="c-cap f-t" cx="27.2" cy="16.1" rx="21.7" ry="12.5"/>
+        <polygon class="c-small f-a" points="-47.4,61.8 -35.2,68.8 -35.2,73.8 -47.4,66.8"/><polygon class="c-small f-b" points="-19.2,59.5 -35.2,68.8 -35.2,73.8 -19.2,64.5"/><polygon class="c-small f-t" points="-31.4,52.5 -19.2,59.5 -35.2,68.8 -47.4,61.8"/>
+        <polygon class="c-ic f-a" points="-30.4,80.6 9.6,103.7 9.6,110.7 -30.4,87.6"/><polygon class="c-ic f-b" points="43.2,84.3 9.6,103.7 9.6,110.7 43.2,91.3"/><polygon class="c-ic f-t" points="3.2,61.2 43.2,84.3 9.6,103.7 -30.4,80.6"/>
+        <polygon class="c-ind f-a" points="-103.1,71.4 -62.4,94.9 -62.4,120.9 -103.1,97.4"/><polygon class="c-ind f-b" points="-19.2,70.0 -62.4,94.9 -62.4,120.9 -19.2,96.0"/><polygon class="c-ind f-t" points="-59.9,46.5 -19.2,70.0 -62.4,94.9 -103.1,71.4"/>
+        <polygon class="c-trim f-a" points="-46.4,103.4 -28.8,113.5 -28.8,125.5 -46.4,115.4"/><polygon class="c-trim f-b" points="-4.8,99.7 -28.8,113.5 -28.8,125.5 -4.8,111.7"/><polygon class="c-trim f-t" points="-22.4,89.5 -4.8,99.7 -28.8,113.5 -46.4,103.4"/>
+        <polygon class="c-header f-a" points="-17.6,135.4 -9.6,140.0 -9.6,148.0 -17.6,143.4"/><polygon class="c-header f-b" points="140.9,53.1 -9.6,140.0 -9.6,148.0 140.9,61.1"/><polygon class="c-header f-t" points="132.9,48.5 140.9,53.1 -9.6,140.0 -17.6,135.4"/>
+        <path class="c-cap f-a" d="M-109.4,91.8 A20.4,11.8 0 0 0 -68.6,91.8 L-68.6,127.8 A20.4,11.8 0 0 1 -109.4,127.8 Z"/><ellipse class="c-cap f-t" cx="-89.0" cy="91.8" rx="20.4" ry="11.8"/>
+        <polygon class="c-small f-a" points="-72.0,139.1 -59.2,146.5 -59.2,150.5 -72.0,143.1"/><polygon class="c-small f-b" points="-48.0,140.0 -59.2,146.5 -59.2,150.5 -48.0,144.0"/><polygon class="c-small f-t" points="-60.8,132.6 -48.0,140.0 -59.2,146.5 -72.0,139.1"/>
+        <polygon class="c-ic f-a" points="-201.7,148.3 -137.7,185.2 -137.7,194.2 -201.7,157.3"/><polygon class="c-ic f-b" points="-108.9,168.6 -137.7,185.2 -137.7,194.2 -108.9,177.6"/><polygon class="c-ic f-t" points="-172.9,131.6 -108.9,168.6 -137.7,185.2 -201.7,148.3"/>
+        <path class="c-buzzer f-a" d="M-278.2,136.0 A34.0,19.6 0 0 0 -210.3,136.0 L-210.3,166.0 A34.0,19.6 0 0 1 -278.2,166.0 Z"/><ellipse class="c-buzzer f-t" cx="-244.3" cy="136.0" rx="34.0" ry="19.6"/>
+        <polygon class="c-conn f-a" points="-371.4,196.9 -329.8,220.9 -329.8,234.9 -371.4,210.9"/><polygon class="c-conn f-b" points="-304.2,206.1 -329.8,220.9 -329.8,234.9 -304.2,220.1"/><polygon class="c-conn f-t" points="-345.8,182.1 -304.2,206.1 -329.8,220.9 -371.4,196.9"/>
+        <polygon class="c-res f-a" points="-235.3,221.3 -227.6,225.7 -227.6,234.7 -235.3,230.3"/><polygon class="c-res f-b" points="-200.4,210.0 -227.6,225.7 -227.6,234.7 -200.4,219.0"/><polygon class="c-res f-t" points="-208.1,205.6 -200.4,210.0 -227.6,225.7 -235.3,221.3"/>
+        <polygon class="c-conn f-a" points="-323.4,224.6 -285.0,246.8 -285.0,260.8 -323.4,238.6"/><polygon class="c-conn f-b" points="-259.3,232.0 -285.0,246.8 -285.0,260.8 -259.3,246.0"/><polygon class="c-conn f-t" points="-297.8,209.8 -259.3,232.0 -285.0,246.8 -323.4,224.6"/>
+        <polygon class="c-nano f-a" points="-22.4,133.3 48.0,174.0 48.0,177.0 -22.4,136.3"/><polygon class="c-nano f-b" points="211.3,79.7 48.0,174.0 48.0,177.0 211.3,82.7"/><polygon class="c-nano f-t" points="140.9,39.1 211.3,79.7 48.0,174.0 -22.4,133.3"/>
+        <polygon class="c-pin f-a" points="129.7,47.3 134.2,49.9 134.2,51.4 129.7,48.8"/><polygon class="c-pin f-b" points="138.6,47.3 134.2,49.9 134.2,51.4 138.6,48.8"/><polygon class="c-pin f-t" points="134.2,44.8 138.6,47.3 134.2,49.9 129.7,47.3"/>
+        <polygon class="c-metal f-a" points="144.1,54.1 169.7,68.9 169.7,77.9 144.1,63.1"/><polygon class="c-metal f-b" points="195.3,54.1 169.7,68.9 169.7,77.9 195.3,63.1"/><polygon class="c-metal f-t" points="169.7,39.3 195.3,54.1 169.7,68.9 144.1,54.1"/>
+        <polygon class="c-pin f-a" points="119.4,53.3 123.9,55.9 123.9,57.4 119.4,54.8"/><polygon class="c-pin f-b" points="128.4,53.3 123.9,55.9 123.9,57.4 128.4,54.8"/><polygon class="c-pin f-t" points="123.9,50.7 128.4,53.3 123.9,55.9 119.4,53.3"/>
+        <polygon class="c-pin f-a" points="109.2,59.2 113.7,61.8 113.7,63.3 109.2,60.7"/><polygon class="c-pin f-b" points="118.1,59.2 113.7,61.8 113.7,63.3 118.1,60.7"/><polygon class="c-pin f-t" points="113.7,56.6 118.1,59.2 113.7,61.8 109.2,59.2"/>
+        <polygon class="c-pin f-a" points="98.9,65.1 103.4,67.7 103.4,69.2 98.9,66.6"/><polygon class="c-pin f-b" points="107.9,65.1 103.4,67.7 103.4,69.2 107.9,66.6"/><polygon class="c-pin f-t" points="103.4,62.5 107.9,65.1 103.4,67.7 98.9,65.1"/>
+        <polygon class="c-pin f-a" points="88.7,71.0 93.2,73.6 93.2,75.1 88.7,72.5"/><polygon class="c-pin f-b" points="97.7,71.0 93.2,73.6 93.2,75.1 97.7,72.5"/><polygon class="c-pin f-t" points="93.2,68.4 97.7,71.0 93.2,73.6 88.7,71.0"/>
+        <polygon class="c-pin f-a" points="78.4,76.9 82.9,79.5 82.9,81.0 78.4,78.4"/><polygon class="c-pin f-b" points="87.4,76.9 82.9,79.5 82.9,81.0 87.4,78.4"/><polygon class="c-pin f-t" points="82.9,74.3 87.4,76.9 82.9,79.5 78.4,76.9"/>
+        <polygon class="c-pin f-a" points="68.2,82.8 72.7,85.4 72.7,86.9 68.2,84.3"/><polygon class="c-pin f-b" points="77.2,82.8 72.7,85.4 72.7,86.9 77.2,84.3"/><polygon class="c-pin f-t" points="72.7,80.3 77.2,82.8 72.7,85.4 68.2,82.8"/>
+        <polygon class="c-ic f-a" points="86.4,90.5 115.3,107.1 115.3,111.1 86.4,94.5"/><polygon class="c-ic f-b" points="144.1,90.5 115.3,107.1 115.3,111.1 144.1,94.5"/><polygon class="c-ic f-t" points="115.3,73.9 144.1,90.5 115.3,107.1 86.4,90.5"/>
+        <polygon class="c-pin f-a" points="58.0,88.8 62.4,91.3 62.4,92.8 58.0,90.3"/><polygon class="c-pin f-b" points="66.9,88.8 62.4,91.3 62.4,92.8 66.9,90.3"/><polygon class="c-pin f-t" points="62.4,86.2 66.9,88.8 62.4,91.3 58.0,88.8"/>
+        <polygon class="c-pin f-a" points="47.7,94.7 52.2,97.3 52.2,98.8 47.7,96.2"/><polygon class="c-pin f-b" points="56.7,94.7 52.2,97.3 52.2,98.8 56.7,96.2"/><polygon class="c-pin f-t" points="52.2,92.1 56.7,94.7 52.2,97.3 47.7,94.7"/>
+        <polygon class="c-pin f-a" points="37.5,100.6 41.9,103.2 41.9,104.7 37.5,102.1"/><polygon class="c-pin f-b" points="46.4,100.6 41.9,103.2 41.9,104.7 46.4,102.1"/><polygon class="c-pin f-t" points="41.9,98.0 46.4,100.6 41.9,103.2 37.5,100.6"/>
+        <polygon class="c-pin f-a" points="27.2,106.5 31.7,109.1 31.7,110.6 27.2,108.0"/><polygon class="c-pin f-b" points="36.2,106.5 31.7,109.1 31.7,110.6 36.2,108.0"/><polygon class="c-pin f-t" points="31.7,103.9 36.2,106.5 31.7,109.1 27.2,106.5"/>
+        <polygon class="c-metal f-a" points="62.4,112.8 76.8,121.1 76.8,124.1 62.4,115.8"/><polygon class="c-metal f-b" points="91.2,112.8 76.8,121.1 76.8,124.1 91.2,115.8"/><polygon class="c-metal f-t" points="76.8,104.4 91.2,112.8 76.8,121.1 62.4,112.8"/>
+        <polygon class="c-pin f-a" points="17.0,112.4 21.5,115.0 21.5,116.5 17.0,113.9"/><polygon class="c-pin f-b" points="25.9,112.4 21.5,115.0 21.5,116.5 25.9,113.9"/><polygon class="c-pin f-t" points="21.5,109.8 25.9,112.4 21.5,115.0 17.0,112.4"/>
+        <polygon class="c-btn f-a" points="70.1,108.8 76.8,112.6 76.8,116.6 70.1,112.8"/><polygon class="c-btn f-b" points="83.6,108.8 76.8,112.6 76.8,116.6 83.6,112.8"/><polygon class="c-btn f-t" points="76.8,104.9 83.6,108.8 76.8,112.6 70.1,108.8"/>
+        <polygon class="c-small f-a" points="43.2,115.6 49.6,119.3 49.6,121.3 43.2,117.6"/><polygon class="c-small f-b" points="56.0,115.6 49.6,119.3 49.6,121.3 56.0,117.6"/><polygon class="c-small f-t" points="49.6,111.9 56.0,115.6 49.6,119.3 43.2,115.6"/>
+        <polygon class="c-pin f-a" points="6.7,118.3 11.2,120.9 11.2,122.4 6.7,119.8"/><polygon class="c-pin f-b" points="15.7,118.3 11.2,120.9 11.2,122.4 15.7,119.8"/><polygon class="c-pin f-t" points="11.2,115.7 15.7,118.3 11.2,120.9 6.7,118.3"/>
+        <polygon class="c-led-g blink f-a" points="56.0,123.0 62.4,126.7 62.4,128.7 56.0,125.0"/><polygon class="c-led-g blink f-b" points="68.8,123.0 62.4,126.7 62.4,128.7 68.8,125.0"/><polygon class="c-led-g blink f-t" points="62.4,119.3 68.8,123.0 62.4,126.7 56.0,123.0"/>
+        <polygon class="c-pin f-a" points="-3.5,124.2 1.0,126.8 1.0,128.3 -3.5,125.7"/><polygon class="c-pin f-b" points="5.4,124.2 1.0,126.8 1.0,128.3 5.4,125.7"/><polygon class="c-pin f-t" points="1.0,121.7 5.4,124.2 1.0,126.8 -3.5,124.2"/>
+        <polygon class="c-small f-a" points="68.8,130.4 75.2,134.1 75.2,136.1 68.8,132.4"/><polygon class="c-small f-b" points="81.6,130.4 75.2,134.1 75.2,136.1 81.6,132.4"/><polygon class="c-small f-t" points="75.2,126.7 81.6,130.4 75.2,134.1 68.8,130.4"/>
+        <polygon class="c-pin f-a" points="-13.8,130.2 -9.3,132.7 -9.3,134.2 -13.8,131.7"/><polygon class="c-pin f-b" points="-4.8,130.2 -9.3,132.7 -9.3,134.2 -4.8,131.7"/><polygon class="c-pin f-t" points="-9.3,127.6 -4.8,130.2 -9.3,132.7 -13.8,130.2"/>
+        <polygon class="c-header f-a" points="1.6,132.6 28.8,148.4 28.8,157.4 1.6,141.6"/><polygon class="c-header f-b" points="43.2,140.0 28.8,148.4 28.8,157.4 43.2,149.0"/><polygon class="c-header f-t" points="16.0,124.3 43.2,140.0 28.8,148.4 1.6,132.6"/>
+        <polygon class="c-header f-a" points="41.6,169.6 49.6,174.2 49.6,182.2 41.6,177.6"/><polygon class="c-header f-b" points="200.1,87.3 49.6,174.2 49.6,182.2 200.1,95.3"/><polygon class="c-header f-t" points="192.1,82.7 200.1,87.3 49.6,174.2 41.6,169.6"/>
+        <polygon class="c-pin f-a" points="189.9,82.1 194.3,84.7 194.3,86.2 189.9,83.6"/><polygon class="c-pin f-b" points="198.8,82.1 194.3,84.7 194.3,86.2 198.8,83.6"/><polygon class="c-pin f-t" points="194.3,79.5 198.8,82.1 194.3,84.7 189.9,82.1"/>
+        <polygon class="c-pin f-a" points="179.6,88.0 184.1,90.6 184.1,92.1 179.6,89.5"/><polygon class="c-pin f-b" points="188.6,88.0 184.1,90.6 184.1,92.1 188.6,89.5"/><polygon class="c-pin f-t" points="184.1,85.4 188.6,88.0 184.1,90.6 179.6,88.0"/>
+        <polygon class="c-pin f-a" points="169.4,93.9 173.9,96.5 173.9,98.0 169.4,95.4"/><polygon class="c-pin f-b" points="178.3,93.9 173.9,96.5 173.9,98.0 178.3,95.4"/><polygon class="c-pin f-t" points="173.9,91.3 178.3,93.9 173.9,96.5 169.4,93.9"/>
+        <polygon class="c-pin f-a" points="159.1,99.8 163.6,102.4 163.6,103.9 159.1,101.3"/><polygon class="c-pin f-b" points="168.1,99.8 163.6,102.4 163.6,103.9 168.1,101.3"/><polygon class="c-pin f-t" points="163.6,97.3 168.1,99.8 163.6,102.4 159.1,99.8"/>
+        <polygon class="c-pin f-a" points="148.9,105.8 153.4,108.3 153.4,109.8 148.9,107.3"/><polygon class="c-pin f-b" points="157.8,105.8 153.4,108.3 153.4,109.8 157.8,107.3"/><polygon class="c-pin f-t" points="153.4,103.2 157.8,105.8 153.4,108.3 148.9,105.8"/>
+        <polygon class="c-pin f-a" points="138.6,111.7 143.1,114.3 143.1,115.8 138.6,113.2"/><polygon class="c-pin f-b" points="147.6,111.7 143.1,114.3 143.1,115.8 147.6,113.2"/><polygon class="c-pin f-t" points="143.1,109.1 147.6,111.7 143.1,114.3 138.6,111.7"/>
+        <polygon class="c-conn f-a" points="155.3,124.9 184.1,141.5 184.1,154.5 155.3,137.9"/><polygon class="c-conn f-b" points="212.9,124.9 184.1,141.5 184.1,154.5 212.9,137.9"/><polygon class="c-conn f-t" points="184.1,108.2 212.9,124.9 184.1,141.5 155.3,124.9"/>
+        <polygon class="c-pin f-a" points="128.4,117.6 132.9,120.2 132.9,121.7 128.4,119.1"/><polygon class="c-pin f-b" points="137.4,117.6 132.9,120.2 132.9,121.7 137.4,119.1"/><polygon class="c-pin f-t" points="132.9,115.0 137.4,117.6 132.9,120.2 128.4,117.6"/>
+        <polygon class="c-pin f-a" points="118.1,123.5 122.6,126.1 122.6,127.6 118.1,125.0"/><polygon class="c-pin f-b" points="127.1,123.5 122.6,126.1 122.6,127.6 127.1,125.0"/><polygon class="c-pin f-t" points="122.6,120.9 127.1,123.5 122.6,126.1 118.1,123.5"/>
+        <polygon class="c-pin f-a" points="107.9,129.4 112.4,132.0 112.4,133.5 107.9,130.9"/><polygon class="c-pin f-b" points="116.9,129.4 112.4,132.0 112.4,133.5 116.9,130.9"/><polygon class="c-pin f-t" points="112.4,126.8 116.9,129.4 112.4,132.0 107.9,129.4"/>
+        <polygon class="c-pin f-a" points="97.7,135.3 102.1,137.9 102.1,139.4 97.7,136.8"/><polygon class="c-pin f-b" points="106.6,135.3 102.1,137.9 102.1,139.4 106.6,136.8"/><polygon class="c-pin f-t" points="102.1,132.7 106.6,135.3 102.1,137.9 97.7,135.3"/>
+        <polygon class="c-conn f-a" points="120.1,145.2 148.9,161.8 148.9,174.8 120.1,158.2"/><polygon class="c-conn f-b" points="176.1,146.1 148.9,161.8 148.9,174.8 176.1,159.1"/><polygon class="c-conn f-t" points="147.3,129.5 176.1,146.1 148.9,161.8 120.1,145.2"/>
+        <polygon class="c-pin f-a" points="87.4,141.3 91.9,143.8 91.9,145.3 87.4,142.8"/><polygon class="c-pin f-b" points="96.4,141.3 91.9,143.8 91.9,145.3 96.4,142.8"/><polygon class="c-pin f-t" points="91.9,138.7 96.4,141.3 91.9,143.8 87.4,141.3"/>
+        <polygon class="c-pin f-a" points="77.2,147.2 81.6,149.8 81.6,151.3 77.2,148.7"/><polygon class="c-pin f-b" points="86.1,147.2 81.6,149.8 81.6,151.3 86.1,148.7"/><polygon class="c-pin f-t" points="81.6,144.6 86.1,147.2 81.6,149.8 77.2,147.2"/>
+        <polygon class="c-pin f-a" points="66.9,153.1 71.4,155.7 71.4,157.2 66.9,154.6"/><polygon class="c-pin f-b" points="75.9,153.1 71.4,155.7 71.4,157.2 75.9,154.6"/><polygon class="c-pin f-t" points="71.4,150.5 75.9,153.1 71.4,155.7 66.9,153.1"/>
+        <polygon class="c-pin f-a" points="56.7,159.0 61.2,161.6 61.2,163.1 56.7,160.5"/><polygon class="c-pin f-b" points="65.6,159.0 61.2,161.6 61.2,163.1 65.6,160.5"/><polygon class="c-pin f-t" points="61.2,156.4 65.6,159.0 61.2,161.6 56.7,159.0"/>
+        <polygon class="c-diode f-a" points="-83.6,180.5 -76.5,184.6 -76.5,192.6 -83.6,188.5"/><polygon class="c-diode f-b" points="-47.7,167.9 -76.5,184.6 -76.5,192.6 -47.7,175.9"/><polygon class="c-diode f-t" points="-54.7,163.9 -47.7,167.9 -76.5,184.6 -83.6,180.5"/>
+        <polygon class="c-pin f-a" points="46.4,164.9 50.9,167.5 50.9,169.0 46.4,166.4"/><polygon class="c-pin f-b" points="55.4,164.9 50.9,167.5 50.9,169.0 55.4,166.4"/><polygon class="c-pin f-t" points="50.9,162.3 55.4,164.9 50.9,167.5 46.4,164.9"/>
+        <polygon class="c-header f-a" points="65.6,183.9 74.3,188.8 74.3,203.8 65.6,198.9"/><polygon class="c-header f-b" points="119.1,163.0 74.3,188.8 74.3,203.8 119.1,178.0"/><polygon class="c-header f-t" points="110.5,158.0 119.1,163.0 74.3,188.8 65.6,183.9"/>
+        <polygon class="c-diode f-a" points="-66.0,190.7 -58.9,194.7 -58.9,202.7 -66.0,198.7"/><polygon class="c-diode f-b" points="-30.1,178.1 -58.9,194.7 -58.9,202.7 -30.1,186.1"/><polygon class="c-diode f-t" points="-37.1,174.0 -30.1,178.1 -58.9,194.7 -66.0,190.7"/>
+        <polygon class="c-diode f-a" points="-48.3,200.8 -41.3,204.9 -41.3,212.9 -48.3,208.8"/><polygon class="c-diode f-b" points="-12.5,188.3 -41.3,204.9 -41.3,212.9 -12.5,196.3"/><polygon class="c-diode f-t" points="-19.5,184.2 -12.5,188.3 -41.3,204.9 -48.3,200.8"/>
+        <polygon class="c-diode f-a" points="-30.7,211.0 -23.7,215.1 -23.7,223.1 -30.7,219.0"/><polygon class="c-diode f-b" points="5.1,198.4 -23.7,215.1 -23.7,223.1 5.1,206.4"/><polygon class="c-diode f-t" points="-1.9,194.4 5.1,198.4 -23.7,215.1 -30.7,211.0"/>
+        <polygon class="c-diode f-a" points="-147.6,217.5 -140.6,221.5 -140.6,229.5 -147.6,225.5"/><polygon class="c-diode f-b" points="-110.1,204.0 -140.6,221.5 -140.6,229.5 -110.1,212.0"/><polygon class="c-diode f-t" points="-117.2,199.9 -110.1,204.0 -140.6,221.5 -147.6,217.5"/>
+        <polygon class="c-diode f-a" points="-130.0,227.6 -122.9,231.7 -122.9,239.7 -130.0,235.6"/><polygon class="c-diode f-b" points="-92.5,214.1 -122.9,231.7 -122.9,239.7 -92.5,222.1"/><polygon class="c-diode f-t" points="-99.6,210.1 -92.5,214.1 -122.9,231.7 -130.0,227.6"/>
+        <path class="c-led-g blink f-a" d="M-208.1,219.0 A15.4,8.9 0 0 0 -177.3,219.0 L-177.3,239.0 A15.4,8.9 0 0 1 -208.1,239.0 Z"/><ellipse class="c-led-g blink f-t" cx="-192.7" cy="219.0" rx="15.4" ry="8.9"/>
+        <polygon class="c-diode f-a" points="-112.4,237.8 -105.3,241.9 -105.3,249.9 -112.4,245.8"/><polygon class="c-diode f-b" points="-74.9,224.3 -105.3,241.9 -105.3,249.9 -74.9,232.3"/><polygon class="c-diode f-t" points="-82.0,220.2 -74.9,224.3 -105.3,241.9 -112.4,237.8"/>
+        <polygon class="c-diode f-a" points="-94.8,248.0 -87.7,252.0 -87.7,260.0 -94.8,256.0"/><polygon class="c-diode f-b" points="-57.3,234.5 -87.7,252.0 -87.7,260.0 -57.3,242.5"/><polygon class="c-diode f-t" points="-64.4,230.4 -57.3,234.5 -87.7,252.0 -94.8,248.0"/>
+        <polygon class="c-ic f-a" points="-56.0,252.6 -33.6,265.6 -33.6,287.6 -56.0,274.6"/><polygon class="c-ic f-b" points="32.0,227.7 -33.6,265.6 -33.6,287.6 32.0,249.7"/><polygon class="c-ic f-t" points="9.6,214.7 32.0,227.7 -33.6,265.6 -56.0,252.6"/>
+        <polygon class="c-heat f-a" points="-43.2,243.1 -32.0,249.6 -32.0,299.6 -43.2,293.1"/><polygon class="c-heat f-b" points="56.0,198.8 -32.0,249.6 -32.0,299.6 56.0,248.8"/><polygon class="c-heat f-t" points="44.8,192.3 56.0,198.8 -32.0,249.6 -43.2,243.1"/>
+        <polygon class="c-res f-a" points="-178.3,254.2 -170.7,258.6 -170.7,267.6 -178.3,263.2"/><polygon class="c-res f-b" points="-143.4,242.9 -170.7,258.6 -170.7,267.6 -143.4,251.9"/><polygon class="c-res f-t" points="-151.1,238.5 -143.4,242.9 -170.7,258.6 -178.3,254.2"/>
+        <polygon class="c-heat f-a" points="49.0,202.8 100.2,232.4 100.2,282.4 49.0,252.8"/><polygon class="c-heat f-b" points="107.3,228.3 100.2,232.4 100.2,282.4 107.3,278.3"/><polygon class="c-heat f-t" points="56.0,198.8 107.3,228.3 100.2,232.4 49.0,202.8"/>
+        <polygon class="c-conn f-a" points="-276.9,251.4 -240.1,272.7 -240.1,286.7 -276.9,265.4"/><polygon class="c-conn f-b" points="-214.5,257.9 -240.1,272.7 -240.1,286.7 -214.5,271.9"/><polygon class="c-conn f-t" points="-251.3,236.6 -214.5,257.9 -240.1,272.7 -276.9,251.4"/>
+        <path class="c-led-y f-a" d="M-160.1,246.7 A15.4,8.9 0 0 0 -129.3,246.7 L-129.3,266.7 A15.4,8.9 0 0 1 -160.1,266.7 Z"/><ellipse class="c-led-y f-t" cx="-144.7" cy="246.7" rx="15.4" ry="8.9"/>
+        <polygon class="c-heat f-a" points="33.0,212.1 84.2,241.6 84.2,291.6 33.0,262.1"/><polygon class="c-heat f-b" points="91.2,237.6 84.2,241.6 84.2,291.6 91.2,287.6"/><polygon class="c-heat f-t" points="40.0,208.0 91.2,237.6 84.2,241.6 33.0,212.1"/>
+        <polygon class="c-heat f-a" points="17.0,221.3 68.2,250.9 68.2,300.9 17.0,271.3"/><polygon class="c-heat f-b" points="75.2,246.8 68.2,250.9 68.2,300.9 75.2,296.8"/><polygon class="c-heat f-t" points="24.0,217.2 75.2,246.8 68.2,250.9 17.0,221.3"/>
+        <polygon class="c-res f-a" points="-134.2,279.7 -126.5,284.1 -126.5,293.1 -134.2,288.7"/><polygon class="c-res f-b" points="-99.3,268.4 -126.5,284.1 -126.5,293.1 -99.3,277.4"/><polygon class="c-res f-t" points="-106.9,264.0 -99.3,268.4 -126.5,284.1 -134.2,279.7"/>
+        <polygon class="c-conn f-a" points="-235.3,275.4 -196.9,297.6 -196.9,311.6 -235.3,289.4"/><polygon class="c-conn f-b" points="-171.3,282.8 -196.9,297.6 -196.9,311.6 -171.3,296.8"/><polygon class="c-conn f-t" points="-209.7,260.6 -171.3,282.8 -196.9,297.6 -235.3,275.4"/>
+        <polygon class="c-heat f-a" points="1.0,230.6 52.2,260.1 52.2,310.1 1.0,280.6"/><polygon class="c-heat f-b" points="59.2,256.1 52.2,260.1 52.2,310.1 59.2,306.1"/><polygon class="c-heat f-t" points="8.0,226.5 59.2,256.1 52.2,260.1 1.0,230.6"/>
+        <polygon class="c-header f-a" points="-285.0,276.5 -243.3,300.5 -243.3,312.5 -285.0,288.5"/><polygon class="c-header f-b" points="-225.7,290.4 -243.3,300.5 -243.3,312.5 -225.7,302.4"/><polygon class="c-header f-t" points="-267.3,266.3 -225.7,290.4 -243.3,300.5 -285.0,276.5"/>
+        <path class="c-led-r blink2 f-a" d="M-112.1,274.4 A15.4,8.9 0 0 0 -81.3,274.4 L-81.3,294.4 A15.4,8.9 0 0 1 -112.1,294.4 Z"/><ellipse class="c-led-r blink2 f-t" cx="-96.7" cy="274.4" rx="15.4" ry="8.9"/>
+        <polygon class="c-heat f-a" points="-15.0,239.8 36.2,269.4 36.2,319.4 -15.0,289.8"/><polygon class="c-heat f-b" points="43.2,265.3 36.2,269.4 36.2,319.4 43.2,315.3"/><polygon class="c-heat f-t" points="-8.0,235.7 43.2,265.3 36.2,269.4 -15.0,239.8"/>
+        <polygon class="c-heat f-a" points="-31.1,249.0 20.2,278.6 20.2,328.6 -31.1,299.0"/><polygon class="c-heat f-b" points="27.2,274.6 20.2,278.6 20.2,328.6 27.2,324.6"/><polygon class="c-heat f-t" points="-24.0,245.0 27.2,274.6 20.2,278.6 -31.1,249.0"/>
+        <polygon class="c-conn f-a" points="-193.7,299.5 -156.9,320.7 -156.9,334.7 -193.7,313.5"/><polygon class="c-conn f-b" points="-131.3,305.9 -156.9,320.7 -156.9,334.7 -131.3,319.9"/><polygon class="c-conn f-t" points="-168.1,284.7 -131.3,305.9 -156.9,320.7 -193.7,299.5"/>
+        <polygon class="c-conn f-a" points="-153.7,322.6 -115.3,344.7 -115.3,358.7 -153.7,336.6"/><polygon class="c-conn f-b" points="-89.6,330.0 -115.3,344.7 -115.3,358.7 -89.6,344.0"/><polygon class="c-conn f-t" points="-128.1,307.8 -89.6,330.0 -115.3,344.7 -153.7,322.6"/>
+        </g></g></g>
         </svg>
       </div>
     </div>
   </section>
 
   <div class="ticker" aria-label="Activities on the shelf"><div class="ticker__track" id="tickerTrack"></div></div>
+
+  <!-- ==================== TWO BRAINS: Coggy-ESP32 and Coggy-NANO ==================== -->
+  <section class="section section--tight" id="boards">
+    <div class="shell">
+      <div class="section__head sr">
+        <span class="eyebrow">Two brains · one flasher</span>
+        <h2 style="margin-top:.7rem">Coggy-ESP32 and Coggy-NANO</h2>
+        <p>The same flasher programs both boards. Pick the one on your bench and the shelf shows the activities written for it.</p>
+      </div>
+      <div class="brains stagger">
+        <article class="brain" style="--gc:#F5821E">
+          <svg class="brain__art" data-model="esp" viewBox="20 86 720 456" aria-hidden="true"></svg>
+          <div class="brain__body">
+            <span class="brain__tag">ESP32</span>
+            <h3>Coggy-ESP32</h3>
+            <p>The connected Coggy. Wi-Fi and Bluetooth are built in, so it runs every module on the shelf.</p>
+            <ul class="brain__list">
+              <li><b>Brain</b> ESP32 with Wi-Fi and Bluetooth (BLE)</li>
+              <li><b>Ports</b> six motor ports and six sensor ports</li>
+              <li><b>Modules</b> Mechatronics, IoT/Automation and AI</li>
+              <li><b>USB driver</b> CP210x &middot; program file <code>.bin</code></li>
+            </ul>
+            <button class="btn btn--brand" type="button" data-pick-board="esp32">Flash a Coggy-ESP32</button>
+          </div>
+        </article>
+        <article class="brain" style="--gc:#0E9AA7">
+          <svg class="brain__art" data-model="nano" viewBox="20 86 720 456" aria-hidden="true"></svg>
+          <div class="brain__body">
+            <span class="brain__tag">NANO</span>
+            <h3>Coggy-NANO</h3>
+            <p>An Arduino Nano on a CognoSpace carrier board, made for hands-on robotics and Mechatronics.</p>
+            <ul class="brain__list">
+              <li><b>Brain</b> Arduino Nano (ATmega328P), mini-USB</li>
+              <li><b>Motors</b> four motor ports (M1&ndash;M4) on a motor driver with heatsink</li>
+              <li><b>Sensors</b> six sensor ports and an ultrasonic header (TRIG / ECHO)</li>
+              <li><b>On board</b> green, yellow and red LEDs, a buzzer, I2C and Bluetooth headers</li>
+              <li><b>Power</b> battery input with an on-board buck converter</li>
+              <li><b>USB driver</b> CH340 &middot; program file <code>.hex</code></li>
+            </ul>
+            <p class="brain__note">No Wi-Fi on the Nano, so IoT/Automation and AI activities need the Coggy-ESP32.</p>
+            <button class="btn btn--brand" type="button" data-pick-board="nano">Flash a Coggy-NANO</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <section class="section section--tight">
     <div class="shell">
@@ -613,7 +759,7 @@
       </div>
       <h2>Access denied</h2>
       <p><b id="signInBad"></b> doesn't have access to the Flasher.</p>
-      <p>Sign in with a verified email ID to access the Flasher. If you think this is a mistake, ask your CognoSpace trainer to add your email.</p>
+      <p>Sign in with a verified email ID to access the Flasher. If you think this is a mistake, contact your CognoSpace admin to give you access.</p>
       <button class="btn btn--brand btn--block" type="button" id="signInRetry">Try another account</button>
       <a class="btn btn--ghost btn--block" href="#/" data-close>Back to Home</a>
     </div>
@@ -751,7 +897,8 @@
         <!-- filled with a copy of the Coggy board drawn on the home page (wireScene) -->
         <svg class="fx__board fx__board--coggy" id="fxBoard" viewBox="20 86 720 456" aria-hidden="true"></svg>
         <!-- shown instead of the Coggy when Arduino Nano is the board -->
-        <svg class="fx__board fx__board--nano" viewBox="0 0 720 456" aria-hidden="true">
+        <!-- filled with a copy of the Coggy-NANO drawn on the home page (wireScene); the flat drawing below is the fallback -->
+        <svg class="fx__board fx__board--nano" id="fxBoardNano" viewBox="0 0 720 456" aria-hidden="true">
           <rect x="70" y="128" width="580" height="210" rx="18" fill="#1F5FA8"/>
           <rect x="70" y="128" width="580" height="210" rx="18" fill="none" stroke="#174C88" stroke-width="6"/>
           <g fill="#E9C46A">

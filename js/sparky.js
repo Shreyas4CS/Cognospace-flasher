@@ -290,7 +290,7 @@
     }
     const st = await codeStatus(a);
     if (!st.ready) {
-      return say(`I found <b>${a.name}</b> (${a.code}${grade}). 🔎<br><br>${statusHtml(st)}<br><br>Ask your CognoSpace trainer if you need it soon.`,
+      return say(`I found <b>${a.name}</b> (${a.code}${grade}). 🔎<br><br>${statusHtml(st)}<br><br>Contact your CognoSpace admin to upload it if you need it soon.`,
         { actions: [mailBtn()], chips: [{ label: 'Check another activity', run: () => readyStart() }, ...MENU] });
     }
     let chosen = false;
@@ -600,7 +600,7 @@
         + '<li>Still stuck? Press the Nano\'s <b>RESET</b> button just as you press Flash.</li></ol>'
         + 'If the Nano isn\'t detected at all, ask me "Nano not connecting".') : answer('If a flash fails partway: 🛠️<ol><li>Lower the <b>Transfer speed</b> in the Board panel to 115200.</li><li>Try another USB port or cable.</li><li>Hold the <b>BOOT</b> button on the Coggy while pressing Flash.</li><li>Tick <b>Erase the whole flash first</b> and try again.</li></ol>If the Coggy isn\'t detected at all, ask me "Coggy not connecting".') },
     { id: 'nocode', keys: ['no code', 'oh no', 'not uploaded', 'missing', 'no program', 'program not found', 'build missing'],
-      run: () => answer('"No code uploaded" means the program for that activity isn\'t on the server yet for your table. Nothing is written to the Coggy, so it keeps its old program. 😊<br><br>Check you picked the right table. If it\'s still missing, ask your CognoSpace trainer to upload it.', [mailBtn()]) },
+      run: () => answer('"No code uploaded" means the program for that activity isn\'t on the server yet for your table. Nothing is written to the Coggy, so it keeps its old program. 😊<br><br>Check you picked the right table. If it\'s still missing, contact your CognoSpace admin to upload it.', [mailBtn()]) },
     { id: 'table', keys: ['table wise', 'universal', 'which table', 'table', 'bench', 'code type'],
       run: () => answer('Every activity card shows one of two tags:<ul><li><b>Table wise code</b>: each lab table has its own program, so pick your table (Pi, Newton, Kalam…) before flashing.</li><li><b>Universal code</b>: one program for every table, so there\'s nothing to pick. Just press Flash.</li></ul>') },
     { id: 'wifi', keys: ['wifi', 'wi-fi', 'password', 'ssid', 'credentials', 'hotspot', 'ip address'],
@@ -621,14 +621,14 @@
     { id: 'browse', keys: ['browse', 'activity', 'activities', 'list', 'class', 'grade', 'module', 'project', 'projects', 'experiment'],
       run: (t) => { boardFromQ(t); return showClasses(); } },
     { id: 'nano', test: (t) => NANO_RX.test(t),
-      run: () => say(`The flasher works with the <b>Arduino Nano</b> (ATmega328P) as well as the ESP32 Coggy. 🔷 ${isNanoBoard() ? 'It\'s picked right now.' : 'Pick <b>Arduino Nano</b> under <b>Choose your board</b> to use it.'}<br><br>What would you like to know?`,
+      run: () => say(`The flasher works with the <b>Coggy-NANO</b> (an Arduino Nano, ATmega328P, on a CognoSpace board with four motor ports, six sensor ports, LEDs and a buzzer) as well as the Coggy-ESP32. 🔷 ${isNanoBoard() ? 'It\'s picked right now.' : 'Pick <b>Arduino Nano</b> under <b>Choose your board</b> to use it.'}<br><br>What would you like to know?`,
         { actions: [switchBtn('nano')], chips: NANO_CHIPS }) },
     { id: 'coggy', keys: ['coggy', 'board', 'esp32', 'what is coggy'],
       run: () => answer(`${C.aboutCoggy || ''} 🤖`, [flasherBtn()]) },
     { id: 'cognospace', keys: ['cognospace', 'cogno', 'company', 'organisation', 'organization', 'about you', 'about us'],
       run: () => answer(`${C.aboutCognoSpace || ''} 🚀<br><br>${C.developer || ''}`, [{ label: 'Visit cognospace.in', href: C.website, icon: 'web' }]) },
-    { id: 'contact', keys: ['contact', 'email', 'mail', 'support', 'help desk', 'phone number', 'call', 'trainer', 'human'],
-      run: () => answer(`You can reach our team at <a href="mailto:${EMAIL}">${EMAIL}</a>. ✉️`, [mailBtn()]) },
+    { id: 'contact', keys: ['contact', 'email', 'mail', 'support', 'help desk', 'phone number', 'call', 'trainer', 'admin', 'access', 'human'],
+      run: () => answer(`Contact your CognoSpace admin for access or uploads, or reach our team at <a href="mailto:${EMAIL}">${EMAIL}</a>. ✉️`, [mailBtn()]) },
   ];
 
   const norm = (s) => ' ' + String(s).toLowerCase().replace(/[^a-z0-9&'\- ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';

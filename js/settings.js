@@ -38,7 +38,7 @@ window.COGGY_BOARDS = [
   {
     id: 'esp32',
     label: 'ESP32',
-    sub: 'Coggy · DevKit V1',
+    sub: 'Coggy-ESP32 · DevKit V1',
     short: 'Coggy',
     model: 'ESP32 Dev Module',
     folder: 'esp32',
@@ -58,7 +58,7 @@ window.COGGY_BOARDS = [
   {
     id: 'nano',
     label: 'Arduino Nano',
-    sub: 'ATmega328P · USB mini',
+    sub: 'Coggy-NANO · ATmega328P',
     short: 'Nano',
     model: 'Arduino Nano (ATmega328P)',
     folder: 'arduino-nano',

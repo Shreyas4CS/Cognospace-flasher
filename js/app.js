@@ -580,7 +580,7 @@ async function paintUniversalHint() {
     hint.textContent = 'Program found — same code for every table, ready to flash.';
   } else {
     const warn = document.createElement('b');
-    warn.textContent = "This program hasn't been uploaded yet. Ask your trainer to add it.";
+    warn.textContent = "This program hasn't been uploaded yet. Contact your CognoSpace admin to upload it.";
     hint.append(warn);
   }
 }
@@ -596,7 +596,7 @@ function paintHint() {
   if (chip?.dataset.build === 'missing') {
     hint.innerHTML = '';
     const warn = document.createElement('b');
-    warn.textContent = `${nm} doesn't have this program yet. Pick another table, or ask your trainer to add it.`;
+    warn.textContent = `${nm} doesn't have this program yet. Pick another table, or contact your CognoSpace admin to upload it.`;
     hint.append(warn);
   } else if (chip?.dataset.build === 'checking') {
     hint.textContent = `Checking ${nm}…`;
@@ -2327,9 +2327,15 @@ function fxRestart(el, cls) {
 function wireScene() {
   const sc = $('#fxScene'), bot = $('#fxBot'), brain = $('#fxBrain');
   /* the board on the right is the same Coggy drawn on the home page */
-  const art = document.querySelector('.board-stage .coggy-lift');
+  const art = document.querySelector('.board-stage .hb--esp .coggy-lift') || document.querySelector('.board-stage .coggy-lift');
   if (art) $('#fxBoard').append(art.cloneNode(true));
   else $('#fxBoard').innerHTML = '<image href="assets/coggy-icon-180.png" x="290" y="224" width="180" height="180"/>';
+  /* the Coggy-NANO in the pop-up is the same model as the home page (same frame as the Coggy) */
+  const nanoArt = document.querySelector('.board-stage .hb--nano .coggy-lift');
+  if (nanoArt && $('#fxBoardNano')) {
+    $('#fxBoardNano').setAttribute('viewBox', '20 86 720 456');
+    $('#fxBoardNano').replaceChildren(nanoArt.cloneNode(true));
+  }
   bot.addEventListener('click', () => {
     fxRestart(bot, 'is-hop');
     if (!fx.cancel) fxSay(fxPick(FX_TALK.bot));
@@ -2784,7 +2790,7 @@ async function showMissing(act, tableId, paths) {
   const ready = TABLES.filter((t, i) => results[i] && t.id !== tableId);
   if (!ready.length) {
     $('#missAlt .miss__alt-t').hidden = true;
-    none.textContent = 'This activity isn\'t ready on any table yet. Please let your CognoSpace trainer know.';
+    none.textContent = 'This activity isn\'t ready on any table yet. Contact your CognoSpace admin to upload it.';
     return;
   }
   none.hidden = true;
@@ -2896,6 +2902,19 @@ function setupMotion() {
       art.style.setProperty('--hy', '0deg');
     });
   }
+}
+
+/* ---------- home: the Coggy-ESP32 / Coggy-NANO cards ---------- */
+function wireBrains() {
+  document.querySelectorAll('.brain__art[data-model]').forEach((svg) => {
+    const art = document.querySelector(`.board-stage .hb--${svg.dataset.model} .coggy-lift`);
+    if (art) svg.replaceChildren(art.cloneNode(true));
+  });
+  document.querySelectorAll('[data-pick-board]').forEach((b) => b.addEventListener('click', async () => {
+    const id = b.dataset.pickBoard;
+    if (BOARDS[id]) await setBoard(id);
+    location.hash = '#/flash';
+  }));
 }
 
 /* ---------- boot ---------- */
@@ -3026,6 +3045,7 @@ function setupMotion() {
   if (fy) fy.textContent = new Date().getFullYear();
 
   wireSignIn();
+  wireBrains();
   route();
   setupReveal();
 })();
@@ -3035,7 +3055,7 @@ function setupMotion() {
   const el = document.getElementById('coggyLine');
   if (!el) return;
   const LINES = [
-    "Hi, I'm Coggy.",
+    "Hi, I'm Coggy-ESP32.",
     "Designed and developed by CognoSpace.",
     "There's an ESP32 under my shield.",
     "Six motor ports. Six sensor ports.",
@@ -3052,23 +3072,49 @@ function setupMotion() {
     "Ready when you are.",
     "I can handle Robotics, IoT, Automation, AI",
   ];
+  const NANO_LINES = [
+    "Hi, I'm Coggy-NANO.",
+    "An Arduino Nano is my brain.",
+    "ATmega328P inside, flashed from the browser.",
+    "Four motor ports, with a heatsink to keep cool.",
+    "Six sensor ports and an ultrasonic header.",
+    "Green, yellow, red. I have my own traffic light.",
+    "A buzzer, an I2C port and a Bluetooth header.",
+    "Battery in, steady 5 V out.",
+    "Mechatronics is my favourite module.",
+    "Plug in my mini-USB, pick a code, press flash.",
+  ];
+  /* the hero board changes every few lines: ESP32, then NANO, then back */
+  const PER_BOARD = 3;
+  const stageSvg = document.getElementById('heroBoards');
+  const SETS = { esp: LINES, nano: NANO_LINES };
+  const at = { esp: 0, nano: 0 };
+  let showing = 'esp', said = 0;
+  function nextLine() {
+    if (said >= PER_BOARD && stageSvg && stageSvg.querySelector('.hb--nano')) {
+      showing = showing === 'esp' ? 'nano' : 'esp';
+      stageSvg.dataset.show = showing;
+      said = 0;
+    }
+    said++;
+    const set = SETS[showing];
+    return set[at[showing]++ % set.length];
+  }
 
   // a teacher who prefers less motion still gets to read them
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let i = 0;
-    el.textContent = LINES[0];
-    setInterval(() => { i = (i + 1) % LINES.length; el.textContent = LINES[i]; }, 5000);
+    el.textContent = nextLine();
+    setInterval(() => { el.textContent = nextLine(); }, 5000);
     return;
   }
 
-  let i = 0, c = 0, erasing = false;
+  let line = nextLine(), c = 0, erasing = false;
   (function tick() {
-    const line = LINES[i];
     el.textContent = line.slice(0, c);
     let wait = erasing ? 24 : 52 + Math.random() * 46;
 
     if (!erasing && c === line.length) { erasing = true; wait = 2100; }
-    else if (erasing && c === 0) { erasing = false; i = (i + 1) % LINES.length; wait = 380; }
+    else if (erasing && c === 0) { erasing = false; line = nextLine(); wait = 380; }
     else { c += erasing ? -1 : 1; }
 
     setTimeout(tick, wait);

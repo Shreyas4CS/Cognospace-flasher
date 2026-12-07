@@ -482,6 +482,21 @@ p{max-width:68ch}
 .c-led-g.f-t{fill:#2FAE63}.c-led-g.f-a{fill:#248A4E}.c-led-g.f-b{fill:#1D6E3E}
 .c-header.f-t{fill:#3C4149}.c-header.f-a{fill:#2B2F35}.c-header.f-b{fill:#23262B}
 .c-heat.f-t{fill:#828992}.c-heat.f-a{fill:#606670}.c-heat.f-b{fill:#4C5158}
+/* Coggy-NANO parts */
+.c-nano.f-t{fill:#2F6FC0}.c-nano.f-a{fill:#24599C}.c-nano.f-b{fill:#1D4880}
+.c-buck.f-t{fill:#2A5DB0}.c-buck.f-a{fill:#204A8C}.c-buck.f-b{fill:#193B70}
+.c-trim.f-t{fill:#3B7FE0}.c-trim.f-a{fill:#2E64B3}.c-trim.f-b{fill:#25508F}
+.c-capb.f-t{fill:#3D6FB5}.c-capb.f-a{fill:#2E558C}.c-capb.f-b{fill:#25456F}
+.c-diode.f-t{fill:#2A2C30}.c-diode.f-a{fill:#1E2024}.c-diode.f-b{fill:#18191C}
+.c-res.f-t{fill:#B9C7B0}.c-res.f-a{fill:#97A68E}.c-res.f-b{fill:#7E8C76}
+.c-led-y.f-t{fill:#F2C230}.c-led-y.f-a{fill:#C99D1F}.c-led-y.f-b{fill:#A68118}
+.c-pin.f-t{fill:#E9C46A}.c-pin.f-a{fill:#C9A54E}.c-pin.f-b{fill:#A8893E}
+.blink2.f-t{animation:coggyBlink 2.2s steps(1,end) infinite;animation-delay:-1.1s}
+
+/* hero: the two boards take turns (data-show on #heroBoards) */
+.hb{transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.coggy[data-show="esp"] .hb--nano,.coggy[data-show="nano"] .hb--esp{opacity:0;transform:translateY(18px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){ .hb{transition:opacity 300ms linear} .coggy .hb{transform:none!important} }
 
 
 /* ---------- brand logo, light + dark ---------- */
@@ -986,6 +1001,29 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
 .track__go{display:inline-block;margin-top:.9rem;font-size:var(--t-xs);font-weight:600;
   color:color-mix(in srgb,var(--gc) 80%,var(--text));transition:transform 200ms var(--ease)}
 .track:hover .track__go{transform:translateX(4px)}
+
+/* ---------- two brains: Coggy-ESP32 and Coggy-NANO ---------- */
+.brains{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+.brain{--gc:var(--brand);display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 13%,var(--surface)),var(--surface) 60%);
+  border:1px solid color-mix(in srgb,var(--gc) 28%,var(--border));box-shadow:var(--shadow-1);
+  transition:transform 200ms var(--ease),box-shadow 200ms var(--ease)}
+.brain:hover{transform:translateY(-4px);box-shadow:var(--shadow-2)}
+.brain__art{display:block;width:100%;height:auto;aspect-ratio:720/456;padding:1rem 1.5rem .25rem;overflow:visible}
+.brain__art .coggy-lift{transition:transform 500ms var(--ease)}
+.brain:hover .brain__art .coggy-lift{transform:translateY(-8px)}
+.brain__body{padding:0 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.brain__tag{align-self:flex-start;font-family:var(--font-mono);font-size:var(--t-xs);font-weight:700;letter-spacing:.12em;
+  padding:.2rem .6rem;border-radius:999px;color:#fff;background:var(--gc)}
+.brain h3{margin-top:.6rem;font-size:var(--t-xl)}
+.brain__body > p{margin-top:.35rem;color:var(--text-2);font-size:var(--t-sm)}
+.brain__list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.45rem;font-size:var(--t-sm);color:var(--text-2)}
+.brain__list li{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;padding-bottom:.45rem;border-bottom:1px dashed var(--border-soft)}
+.brain__list b{color:color-mix(in srgb,var(--gc) 75%,var(--text));font-weight:600}
+.brain__note{margin-top:.9rem!important;font-size:var(--t-xs)!important;color:var(--text-3)!important}
+.brain .btn{margin-top:auto;align-self:flex-start;background:var(--gc);border-color:var(--gc)}
+.brain__body .brain__list + .btn,.brain__note + .btn{margin-top:1.2rem}
+@media (max-width:420px){ .brain__list li{grid-template-columns:1fr;gap:.1rem} }
 
 /* ---------- grade cards v2 ---------- */
 .grade-card{background:linear-gradient(160deg,color-mix(in srgb,var(--gc) 11%,var(--surface)),var(--surface) 62%)}
