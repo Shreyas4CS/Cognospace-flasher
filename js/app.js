@@ -1699,8 +1699,93 @@ function wireSearch(input, panel) {
   });
 }
 
+/* ---------- Flasher access: sign in with an email from js/access.js ---------- */
+const ACCESS = window.COGGY_ACCESS || { enabled: false };
+const ACCESS_KEY = 'coggy.access.email';
+const cleanEmail = (e) => String(e || '').trim().toLowerCase();
+function emailAllowed(email) {
+  const e = cleanEmail(email);
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) return false;
+  if ((ACCESS.emails || []).some((x) => cleanEmail(x) === e)) return true;
+  return (ACCESS.domains || []).some((d) => { d = cleanEmail(d); return d && e.endsWith(d.startsWith('@') ? d : '@' + d); });
+}
+/* re-checked against the list every time, so removing an email locks it out */
+const signedIn = () => !ACCESS.enabled || emailAllowed(store.get(ACCESS_KEY));
+
+function paintAccess() {
+  const b = $('#navSignOut');
+  if (!b) return;
+  const on = ACCESS.enabled && signedIn();
+  b.hidden = !on;
+  b.title = on ? `Signed in as ${store.get(ACCESS_KEY)}. Click to sign out.` : 'Sign out';
+}
+
+function openSignIn() {
+  const m = $('#signIn');
+  if (!m || !m.hidden) return;
+  m.dataset.state = 'ask';
+  $('#signInErr').hidden = true;
+  m.hidden = false;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => $('#signInEmail').focus(), 50);
+}
+function closeSignIn(toHome = true) {
+  const m = $('#signIn');
+  m.hidden = true;
+  document.body.style.overflow = '';
+  if (toHome && !signedIn() && location.hash.startsWith('#/flash')) location.hash = '#/';
+}
+/* the gate: true = go ahead; false = the sign-in pop-up is showing instead */
+function requireAccess() {
+  if (signedIn()) return true;
+  openSignIn();
+  return false;
+}
+
+function wireSignIn() {
+  const m = $('#signIn');
+  if (!m) return;
+  $('#signInForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = cleanEmail($('#signInEmail').value);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      $('#signInErr').textContent = 'Type a full email address, like name@school.com.';
+      $('#signInErr').hidden = false;
+      return;
+    }
+    if (!emailAllowed(email)) {
+      $('#signInBad').textContent = email;
+      m.dataset.state = 'denied';
+      $('#signInRetry').focus();
+      return;
+    }
+    store.set(ACCESS_KEY, email);
+    closeSignIn(false);
+    paintAccess();
+    toast(`Signed in as ${email}`, 'ok');
+    if (!location.hash.startsWith('#/flash')) location.hash = '#/flash'; else route();
+  });
+  $('#signInRetry').addEventListener('click', () => {
+    m.dataset.state = 'ask';
+    $('#signInEmail').select();
+    $('#signInEmail').focus();
+  });
+  m.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeSignIn(true); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) closeSignIn(true); });
+  $('#navSignOut')?.addEventListener('click', async () => {
+    if (state.busy) { toast('Wait for the current job to finish first.', 'error'); return; }
+    if (state.connected) await hardClose();
+    try { localStorage.removeItem(ACCESS_KEY); } catch (_) {}
+    paintAccess();
+    toast('Signed out.', 'ok');
+    if (location.hash.startsWith('#/flash')) location.hash = '#/';
+  });
+  paintAccess();
+}
+
 function route() {
-  const flashing = location.hash.startsWith('#/flash');
+  let flashing = location.hash.startsWith('#/flash');
+  if (flashing && !signedIn()) { flashing = false; openSignIn(); }   // locked: stay on Home behind the pop-up
   $('#viewHome').hidden = flashing;
   $('#viewFlash').hidden = !flashing;
   $('#statusPill').hidden = !flashing;
@@ -2790,11 +2875,13 @@ function setupMotion() {
   $('#flashBtn').addEventListener('click', flash);
   /* Navbar copies of the same two actions. */
   $('#navConnect').addEventListener('click', (e) => {
+    if (!requireAccess()) return;
     if (state.connected) { hardClose().then(() => log('Port closed.', 'info')); return; }
     if (!location.hash.startsWith('#/flash')) location.hash = '#/flash';
     connect({ allPorts: e.shiftKey });
   });
   $('#navFlash').addEventListener('click', () => {
+    if (!requireAccess()) return;
     if (!state.connected) return;
     if (!location.hash.startsWith('#/flash')) location.hash = '#/flash';
     if (!$('#flashBtn').disabled) { flash(); return; }
@@ -2877,6 +2964,7 @@ function setupMotion() {
             ft.textContent = supported ? 'this browser can flash' : 'this browser cannot flash'; }
   if (fy) fy.textContent = new Date().getFullYear();
 
+  wireSignIn();
   route();
   setupReveal();
 })();

@@ -388,6 +388,25 @@ p{max-width:68ch}
   .pdfview__acts .btn span{display:none}
 }
 
+/* sign in (Flasher access) */
+.signin .modal__box{width:min(420px,100%);padding:2rem 1.75rem 1.6rem;text-align:center}
+.signin__x{position:absolute;top:.75rem;right:.75rem}
+.signin h2{font-size:var(--t-xl);margin-top:.9rem}
+.signin p{margin-top:.45rem;font-size:var(--t-sm);color:var(--text-2)}
+.signin__ico{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--brand) 14%,var(--surface));color:var(--brand)}
+.signin__ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.signin__ico--no{background:color-mix(in srgb,#dc2626 14%,var(--surface));color:#dc2626}
+.signin__lbl{display:block;text-align:left;margin-top:1.3rem;font-size:var(--t-xs);font-weight:600;color:var(--text-2)}
+.signin__in{width:100%;margin-top:.35rem;font-size:var(--t-md,1rem)}
+.signin__err{color:#dc2626!important;text-align:left;font-size:var(--t-xs)!important}
+.signin .btn--block{margin-top:1rem;text-decoration:none}
+.signin .btn--block + .btn--block{margin-top:.5rem}
+.signin__denied b{color:var(--text);word-break:break-all}
+.signin[data-state="ask"] .signin__denied,.signin[data-state="denied"] .signin__ask{display:none}
+.navbtn--signout{color:var(--text-2)}
+@media (max-width:1199px){ .navbtn--signout span{display:none} .navbtn--signout{padding:.42rem .55rem} }
+
 /* driver picker */
 .drvpick .modal__box{width:min(460px,100%)}
 .drvpick__row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
