@@ -58,8 +58,8 @@ window.COGGY_ACCESS = {
   emails: [
     // ----- CognoSpace team -----
     '21ag1a6951@gmail.com',
-    //'trainer1@example.com',
-    //'trainer2@example.com',
+    'sukanya.koona@cognospace.in',
+    'shreyas.proddutoori@cognospace.in',
 
     // ----- Schools -----
     //'teacher1@example.com',
