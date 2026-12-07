@@ -29,6 +29,11 @@ window.COGGY_ACCESS = {
      false = anyone can open the Flasher                                     */
   enabled: true,
 
+  /* Sign people out after this many minutes with no clicks, typing or
+     scrolling on the page. Upload jobs are never cut off halfway.
+     0 = never sign out automatically.                                       */
+  idleMinutes: 10,
+
   /* ------------------------------------------------------------------------
      GOOGLE SIGN-IN  ·  paste your Google Client ID between the quotes
      ------------------------------------------------------------------------
@@ -61,7 +66,11 @@ window.COGGY_ACCESS = {
     //'sukanya.koona@cognospace.in',
     'cauvery.vr@cognospace.in',
     'shreyas.proddutoori@cognospace.in',
-    //'manasa.jogu@cognospace.in',
+  //'manasa.jogu@cognospace.in',
+    'akash.s@cognospace.in',
+    'mallika.talluri@cognospace.in',
+    'bhargav.nirujogi@cognospace.in',
+    'nishanth.rathna@cognospace.in',
 
     // ----- Non educator schools -----
     //'teacher1@example.com',

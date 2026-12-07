@@ -1710,9 +1710,15 @@ function emailAllowed(email) {
   if ((ACCESS.emails || []).some((x) => cleanEmail(x) === e)) return true;
   return (ACCESS.domains || []).some((d) => { d = cleanEmail(d); return d && e.endsWith(d.startsWith('@') ? d : '@' + d); });
 }
+/* idle sign-out: the last time anyone used the page is kept in localStorage,
+   so it is shared by every open tab and survives a reload */
+const ACCESS_SEEN = 'coggy.access.seen';
+const IDLE_MS = Math.max(0, Number(ACCESS.idleMinutes ?? 10)) * 60 * 1000;
+const idleExpired = () => IDLE_MS > 0 && Date.now() - (Number(store.get(ACCESS_SEEN)) || 0) > IDLE_MS;
 /* re-checked against the list every time, so removing an email locks it out */
 const signedIn = () => !ACCESS.enabled || (emailAllowed(store.get(ACCESS_KEY))
-  && (!GOOGLE_ID || store.get(ACCESS_VIA) === 'google'));      // with Google on, a typed email isn't enough
+  && (!GOOGLE_ID || store.get(ACCESS_VIA) === 'google')        // with Google on, a typed email isn't enough
+  && !idleExpired());
 
 /* ---- Google sign-in (Google Identity Services) ---- */
 let _gReady = false;
@@ -1766,6 +1772,7 @@ function grantAccess(email, via, firstName) {
   if (!emailAllowed(email)) { denyAccess(email); return; }
   store.set(ACCESS_KEY, email);
   store.set(ACCESS_VIA, via);
+  store.set(ACCESS_SEEN, String(Date.now()));
   closeSignIn(false);
   paintAccess();
   toast(firstName ? `Welcome, ${firstName}! Signed in as ${email}` : `Signed in as ${email}`, 'ok');
@@ -1836,16 +1843,56 @@ function wireSignIn() {
   });
   m.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeSignIn(true); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) closeSignIn(true); });
-  $('#navSignOut')?.addEventListener('click', async () => {
+  $('#navSignOut')?.addEventListener('click', () => {
     if (state.busy) { toast('Wait for the current job to finish first.', 'error'); return; }
-    if (state.connected) await hardClose();
-    try { localStorage.removeItem(ACCESS_KEY); localStorage.removeItem(ACCESS_VIA); } catch (_) {}
-    try { window.google?.accounts?.id?.disableAutoSelect(); } catch (_) {}
-    paintAccess();
-    toast('Signed out.', 'ok');
-    if (location.hash.startsWith('#/flash')) location.hash = '#/';
+    signOut('Signed out.');
   });
+  wireIdleSignOut();
   paintAccess();
+}
+
+async function signOut(message) {
+  if (state.connected) { try { await hardClose(); } catch (_) {} }
+  try { [ACCESS_KEY, ACCESS_VIA, ACCESS_SEEN].forEach((k) => localStorage.removeItem(k)); } catch (_) {}
+  try { window.google?.accounts?.id?.disableAutoSelect(); } catch (_) {}
+  paintAccess();
+  toast(message, 'ok');
+  if (location.hash.startsWith('#/flash')) location.hash = '#/';
+}
+
+/* sign out after ACCESS.idleMinutes with no clicks, keys, touches or scrolling */
+function wireIdleSignOut() {
+  if (!ACCESS.enabled || !IDLE_MS) return;
+  const hasLogin = () => !!store.get(ACCESS_KEY);
+  /* came back to the page after the time ran out: clear the old sign-in */
+  if (hasLogin() && idleExpired()) {
+    try { [ACCESS_KEY, ACCESS_VIA, ACCESS_SEEN].forEach((k) => localStorage.removeItem(k)); } catch (_) {}
+  }
+  let last = 0;
+  const seen = () => {
+    const now = Date.now();
+    if (now - last < 5000 || !hasLogin() || idleExpired()) return;   // write at most every 5 s
+    last = now;
+    store.set(ACCESS_SEEN, String(now));
+  };
+  ['pointerdown', 'pointermove', 'keydown', 'wheel', 'scroll', 'touchstart'].forEach((ev) =>
+    window.addEventListener(ev, seen, { passive: true, capture: true }));
+  const check = () => {
+    if (!hasLogin()) return;
+    if (state.busy) { store.set(ACCESS_SEEN, String(Date.now())); return; }   // never cut off an upload
+    if (idleExpired()) {
+      const mins = Math.round(IDLE_MS / 60000);
+      signOut(`Signed out after ${mins} minute${mins === 1 ? '' : 's'} with no activity. Sign in again to continue.`);
+    }
+  };
+  setInterval(check, 15000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  /* another tab signed in or out: keep the navbar button in step */
+  window.addEventListener('storage', (e) => {
+    if (e.key !== ACCESS_KEY) return;
+    paintAccess();
+    if (!signedIn() && location.hash.startsWith('#/flash')) location.hash = '#/';
+  });
 }
 
 function route() {
