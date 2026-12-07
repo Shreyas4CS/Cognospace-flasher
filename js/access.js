@@ -2,8 +2,9 @@
    ACCESS LIST  ·  who may open the Flasher
    ==========================================================================
 
-   When someone opens the Flasher, a pop-up asks for their email.
-   If the email is on the list below, the Flasher opens.
+   When someone opens the Flasher, a pop-up asks them to
+   "Sign in with Google" and pick their Google account.
+   If that account's email is on the list below, the Flasher opens.
    If it isn't, they see "Access denied".
 
    HOW TO GIVE SOMEONE ACCESS
@@ -27,6 +28,29 @@ window.COGGY_ACCESS = {
   /* true = ask for an email before the Flasher opens
      false = anyone can open the Flasher                                     */
   enabled: true,
+
+  /* ------------------------------------------------------------------------
+     GOOGLE SIGN-IN  ·  paste your Google Client ID between the quotes
+     ------------------------------------------------------------------------
+     Leave it empty  ''  and the pop-up asks people to TYPE their email
+     instead (no Google button).
+
+     How to get a Client ID (once, about 5 minutes, free):
+       1. Go to  https://console.cloud.google.com/  and sign in.
+       2. Create a project (any name, e.g. "Coggy Flasher").
+       3. Menu -> APIs & Services -> OAuth consent screen:
+          pick "External", fill in the app name and your email, save.
+          (Under "Audience", press "Publish app" so anyone can sign in.)
+       4. Menu -> APIs & Services -> Credentials -> Create credentials
+          -> OAuth client ID -> Application type: "Web application".
+       5. Under "Authorized JavaScript origins" add the address of this
+          website, e.g.  https://flasher.cognospace.in
+          and, for testing on your computer,  http://localhost:8000
+       6. Press Create and copy the Client ID. It looks like
+          1234567890-abcdefg.apps.googleusercontent.com
+          Paste it below.
+     The Client ID is not a secret: it is fine for it to be in this file.  */
+  googleClientId: '',
 
   /* ------------------------------------------------------------------------
      EMAILS THAT MAY OPEN THE FLASHER  (one per line)

@@ -1702,6 +1702,8 @@ function wireSearch(input, panel) {
 /* ---------- Flasher access: sign in with an email from js/access.js ---------- */
 const ACCESS = window.COGGY_ACCESS || { enabled: false };
 const ACCESS_KEY = 'coggy.access.email';
+const ACCESS_VIA = 'coggy.access.via';                 // 'google' or 'email'
+const GOOGLE_ID = String(ACCESS.googleClientId || '').trim();
 const cleanEmail = (e) => String(e || '').trim().toLowerCase();
 function emailAllowed(email) {
   const e = cleanEmail(email);
@@ -1710,7 +1712,66 @@ function emailAllowed(email) {
   return (ACCESS.domains || []).some((d) => { d = cleanEmail(d); return d && e.endsWith(d.startsWith('@') ? d : '@' + d); });
 }
 /* re-checked against the list every time, so removing an email locks it out */
-const signedIn = () => !ACCESS.enabled || emailAllowed(store.get(ACCESS_KEY));
+const signedIn = () => !ACCESS.enabled || (emailAllowed(store.get(ACCESS_KEY))
+  && (!GOOGLE_ID || store.get(ACCESS_VIA) === 'google'));      // with Google on, a typed email isn't enough
+
+/* ---- Google sign-in (Google Identity Services) ---- */
+let _gReady = false;
+function whenGoogle(cb, tries = 0) {
+  if (window.google?.accounts?.id) return cb();
+  if (tries > 100) {                                            // ~10 s: blocked or offline
+    $('#googleWait').textContent = 'Google sign-in could not load. Check the internet connection, or allow accounts.google.com, then reload the page.';
+    return;
+  }
+  setTimeout(() => whenGoogle(cb, tries + 1), 100);
+}
+/* read the signed token Google hands back: who is it, and is the email verified? */
+function googleProfile(jwt) {
+  try {
+    const part = jwt.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    const json = decodeURIComponent(atob(part).split('').map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join(''));
+    return JSON.parse(json);
+  } catch (_) { return null; }
+}
+function onGoogle(resp) {
+  const p = googleProfile(resp?.credential);
+  const ok = p && p.aud === GOOGLE_ID && /accounts\.google\.com$/.test(p.iss || '') && p.exp * 1000 > Date.now();
+  if (!ok) { showSignInErr('Google sign-in did not finish. Please try again.'); return; }
+  if (!p.email_verified) { denyAccess(p.email); return; }
+  grantAccess(p.email, 'google', p.given_name || p.name);
+}
+function drawGoogleButton() {
+  whenGoogle(() => {
+    if (!_gReady) {
+      google.accounts.id.initialize({ client_id: GOOGLE_ID, callback: onGoogle, auto_select: false,
+        cancel_on_tap_outside: true, context: 'signin', ux_mode: 'popup' });
+      _gReady = true;
+    }
+    const box = $('#googleBtn');
+    box.innerHTML = '';
+    const dark = document.documentElement.dataset.theme === 'dark';
+    google.accounts.id.renderButton(box, { type: 'standard', theme: dark ? 'filled_black' : 'outline',
+      size: 'large', text: 'signin_with', shape: 'pill', logo_alignment: 'left', width: 300 });
+    $('#googleWait').hidden = true;
+  });
+}
+
+function showSignInErr(msg) { $('#signInErr').textContent = msg; $('#signInErr').hidden = false; }
+function denyAccess(email) {
+  $('#signInBad').textContent = email || 'This account';
+  $('#signIn').dataset.state = 'denied';
+  $('#signInRetry').focus();
+}
+function grantAccess(email, via, firstName) {
+  email = cleanEmail(email);
+  if (!emailAllowed(email)) { denyAccess(email); return; }
+  store.set(ACCESS_KEY, email);
+  store.set(ACCESS_VIA, via);
+  closeSignIn(false);
+  paintAccess();
+  toast(firstName ? `Welcome, ${firstName}! Signed in as ${email}` : `Signed in as ${email}`, 'ok');
+  if (!location.hash.startsWith('#/flash')) location.hash = '#/flash'; else route();
+}
 
 function paintAccess() {
   const b = $('#navSignOut');
@@ -1725,9 +1786,15 @@ function openSignIn() {
   if (!m || !m.hidden) return;
   m.dataset.state = 'ask';
   $('#signInErr').hidden = true;
+  $('#signInGoogle').hidden = !GOOGLE_ID;
+  $('#signInForm').hidden = !!GOOGLE_ID;
+  $('#signInLede').textContent = GOOGLE_ID
+    ? 'Sign in with the Google account CognoSpace registered for you.'
+    : 'Enter the email address CognoSpace registered for you.';
   m.hidden = false;
   document.body.style.overflow = 'hidden';
-  setTimeout(() => $('#signInEmail').focus(), 50);
+  if (GOOGLE_ID) drawGoogleButton();
+  else setTimeout(() => $('#signInEmail').focus(), 50);
 }
 function closeSignIn(toHome = true) {
   const m = $('#signIn');
@@ -1747,26 +1814,19 @@ function wireSignIn() {
   if (!m) return;
   $('#signInForm').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (GOOGLE_ID) return;                       // Google is on: typed emails aren't accepted
     const email = cleanEmail($('#signInEmail').value);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-      $('#signInErr').textContent = 'Type a full email address, like name@school.com.';
-      $('#signInErr').hidden = false;
+      showSignInErr('Type a full email address, like name@school.com.');
       return;
     }
-    if (!emailAllowed(email)) {
-      $('#signInBad').textContent = email;
-      m.dataset.state = 'denied';
-      $('#signInRetry').focus();
-      return;
-    }
-    store.set(ACCESS_KEY, email);
-    closeSignIn(false);
-    paintAccess();
-    toast(`Signed in as ${email}`, 'ok');
-    if (!location.hash.startsWith('#/flash')) location.hash = '#/flash'; else route();
+    $('#signInErr').hidden = true;
+    grantAccess(email, 'email');
   });
   $('#signInRetry').addEventListener('click', () => {
     m.dataset.state = 'ask';
+    $('#signInErr').hidden = true;
+    if (GOOGLE_ID) { drawGoogleButton(); return; }   // Google shows its account chooser again
     $('#signInEmail').select();
     $('#signInEmail').focus();
   });
@@ -1775,7 +1835,8 @@ function wireSignIn() {
   $('#navSignOut')?.addEventListener('click', async () => {
     if (state.busy) { toast('Wait for the current job to finish first.', 'error'); return; }
     if (state.connected) await hardClose();
-    try { localStorage.removeItem(ACCESS_KEY); } catch (_) {}
+    try { localStorage.removeItem(ACCESS_KEY); localStorage.removeItem(ACCESS_VIA); } catch (_) {}
+    try { window.google?.accounts?.id?.disableAutoSelect(); } catch (_) {}
     paintAccess();
     toast('Signed out.', 'ok');
     if (location.hash.startsWith('#/flash')) location.hash = '#/';

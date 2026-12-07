@@ -582,19 +582,29 @@
   <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="signInTitle">
     <button class="modal__x signin__x" type="button" data-close aria-label="Close">&times;</button>
 
-    <!-- step 1: ask for the email -->
-    <form class="signin__ask" id="signInForm" novalidate>
+    <!-- step 1: sign in -->
+    <div class="signin__ask">
       <div class="signin__ico" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
       </div>
       <h2 id="signInTitle">Sign in to the Flasher</h2>
-      <p>Enter the email address CognoSpace registered for you.</p>
-      <label class="signin__lbl" for="signInEmail">Email address</label>
-      <input class="select signin__in" id="signInEmail" type="email" autocomplete="email" inputmode="email"
-             placeholder="you@school.com" required>
+      <p id="signInLede">Use the Google account CognoSpace registered for you.</p>
+
+      <!-- Google: the button is drawn here by Google's script -->
+      <div class="signin__google" id="signInGoogle" hidden>
+        <div id="googleBtn"></div>
+        <p class="signin__wait" id="googleWait">Loading Google sign-in…</p>
+      </div>
+
+      <!-- No Google Client ID yet: type the email instead -->
+      <form id="signInForm" novalidate hidden>
+        <label class="signin__lbl" for="signInEmail">Email address</label>
+        <input class="select signin__in" id="signInEmail" type="email" autocomplete="email" inputmode="email"
+               placeholder="you@school.com" required>
+        <button class="btn btn--brand btn--block" type="submit">Sign in</button>
+      </form>
       <p class="signin__err" id="signInErr" hidden></p>
-      <button class="btn btn--brand btn--block" type="submit">Sign in</button>
-    </form>
+    </div>
 
     <!-- step 2: the email isn't on the list -->
     <div class="signin__denied" role="alert">
@@ -604,7 +614,7 @@
       <h2>Access denied</h2>
       <p><b id="signInBad"></b> doesn't have access to the Flasher.</p>
       <p>Sign in with a verified email ID to access the Flasher. If you think this is a mistake, ask your CognoSpace trainer to add your email.</p>
-      <button class="btn btn--brand btn--block" type="button" id="signInRetry">Try another email</button>
+      <button class="btn btn--brand btn--block" type="button" id="signInRetry">Try another account</button>
       <a class="btn btn--ghost btn--block" href="#/" data-close>Back to Home</a>
     </div>
   </div>
@@ -1009,6 +1019,8 @@
        sparky.js     the chat brain
      ========================================================================== -->
 <script src="js/access.js"></script>
+<!-- Google sign-in for the Flasher (the Client ID is in js/access.js) -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 <script src="js/settings.js"></script>
 <script src="js/catalogue.js"></script>
 <script src="js/wiring.js"></script>
