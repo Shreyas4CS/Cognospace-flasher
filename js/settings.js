@@ -30,6 +30,9 @@
      wifi      false hides the Wi-Fi credentials button for this board
      usbVendors USB adapter IDs shown in the port picker (hold Shift to see all)
      color     accent colour of the picker card
+     codeType  OPTIONAL. 'universal' = every activity on this board uses ONE
+               program for all tables (read from the T1 folder), whatever the
+               catalogue says. Leave it out to use each activity's codeType.
      modules   which modules (catalogue "category") this board shows.
                true = shown, false = hidden for this board.
                A module not listed here is shown.
@@ -69,6 +72,7 @@ window.COGGY_BOARDS = [
     wifi: false,
     usbVendors: [0x1a86, 0x0403, 0x2341, 0x10c4],   // CH340 · FTDI · Arduino · CP210x
     color: '#0E9AA7',
+    codeType: 'universal',   // Nano activities have no table wise code: one program for every table
     modules: {
       'Mechatronics':       true,
       'IoT/Automation':     false,   // no Automation code for the Nano

@@ -654,5 +654,77 @@ window.COGGY_WIRING_NANO = {
     note: 'OLED on the I2C header (address 0x3C); DHT11 VCC to 5V. Green below 28 C, yellow 28 to 34 C, red 35 C and above. All three on = sensor error.',
   },
 
+  /* ---------------- Class 5 ---------------- */
+  'CS-G05-A01': {   // G5_AutomaticGate_Nano
+    pins: [
+      { part: 'Ultrasonic Sensor', lead: 'TRIG', pin: 'D8',  kind: 'output' },
+      { part: 'Ultrasonic Sensor', lead: 'ECHO', pin: 'D12', kind: 'input' },
+      { part: 'Servo Motor', lead: 'Signal (orange)', pin: 'D3', kind: 'pwm' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Ultrasonic on the ultrasonic header, VCC to 5V. Servo red to 5V, brown to GND. The gate opens for 4 s when something comes within 5 cm. Red = closed, green = open, yellow blinks in the last second.',
+  },
+  'CS-G05-A02': {   // G5_SoilMoisture_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Soil Moisture Sensor', lead: 'DO', pin: 'D2', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'OLED on the I2C header (address 0x3C). Soil sensor DO reads LOW when wet, AO not used; set sensitivity with its knob. Green = moist, red = dry, yellow flashes with each warning beep.',
+  },
+  'CS-G05-A03': {   // G5_MotorSpeedControl_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'OK Button',   lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'STOP Button', lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Motor 1 (M1)', lead: 'DIR1',   pin: 'D4', kind: 'motor' },
+      { part: 'Motor 1 (M1)', lead: 'SPEED1', pin: 'D5', kind: 'pwm' },
+      { part: 'Motor 2 (M2)', lead: 'DIR2',   pin: 'D7', kind: 'motor' },
+      { part: 'Motor 2 (M2)', lead: 'SPEED2', pin: 'D6', kind: 'pwm' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Buttons use a pull-down; motors on M1 / M2 (PCB motor driver). The gear cursor moves every 3 s, OK starts in that gear, STOP stops, R Gear runs in reverse. Green = forward, yellow = reverse, red = stopped.',
+  },
+  'CS-G05-A04': {   // G5_Calculator_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Button 1 (increase / change)',    lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'Button 2 (next / calc / reset)', lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'OLED on the I2C header (address 0x3C); buttons use a pull-down. Pick NUM1, the operation and NUM2, then see the result. Yellow = entering a number, red = choosing the operation, green = result.',
+  },
+  'CS-G05-A05': {   // G5_SmartFan_Nano
+    pins: [
+      { part: 'HC-05 Bluetooth', lead: 'TXD', pin: 'RX (D0)', kind: 'wireless' },
+      { part: 'HC-05 Bluetooth', lead: 'RXD', pin: 'TX (D1)', kind: 'wireless' },
+      { part: 'DHT11 Sensor', lead: 'DATA', pin: 'D2', kind: 'input' },
+      { part: 'Fan Motor (M1)', lead: 'DIR1',   pin: 'D4', kind: 'motor' },
+      { part: 'Fan Motor (M1)', lead: 'SPEED1', pin: 'D5', kind: 'pwm' },
+      { part: 'Fan Motor (M2)', lead: 'DIR2',   pin: 'D7', kind: 'motor' },
+      { part: 'Fan Motor (M2)', lead: 'SPEED2', pin: 'D6', kind: 'pwm' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Unplug the HC-05 TXD and RXD while flashing. A 1k / 2k divider on RXD is recommended; pairing PIN 1234 or 0000. Use any Bluetooth serial app at 9600 baud: 16-40 sets the temperature, ON / OFF, AUTO, ? for status. Green = fan on, red = off, yellow = manual.',
+  },
+
   /* To add another activity, copy a block above and change the code and pins. */
 };

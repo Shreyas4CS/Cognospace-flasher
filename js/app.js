@@ -192,6 +192,7 @@ const universalPath = (file) => file.replaceAll('{table}', UNIVERSAL_TABLE);
 const MODE = new Map();        // code -> 'table' | 'universal'
 const MODE_JOBS = new Map();   // code -> in-flight check
 function declaredType(a) {
+  if (BOARD().codeType === 'universal') return 'universal';      // e.g. every Nano activity
   const t = String(a?.codeType || 'table').toLowerCase();
   return t === 'universal' ? 'universal' : 'table';
 }
@@ -330,6 +331,7 @@ state.catalog.grades.forEach((g) => { if (!Array.isArray(g.activities)) g.activi
 /* every activity, whatever the board */
 const allActivities = () => state.catalog.grades.flatMap((g) =>
   g.activities.map((a) => ({ ...a, grade: g.grade, label: g.label, color: g.color, gradeTitle: g.title,
+    codeType: BOARD().codeType || a.codeType,                      // a board can force one code type (Nano: universal)
     name: a.names?.[state.board] || a.name,                       // per-board name, if given
     description: a.descriptions?.[state.board] || a.description })));
 /* the activities that have firmware for the board picked right now */
@@ -682,7 +684,7 @@ function wireDriverPick() {
     m.querySelector('.drvpick__opt')?.focus();
   };
   const close = () => { m.hidden = true; document.body.style.overflow = ''; btn.focus(); };
-  btn.addEventListener('click', open);
+  btn.addEventListener('click', () => { if (requireAccess(open)) open(); });
   m.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) close();
     else if (e.target.closest('.drvpick__opt')) setTimeout(close, 150); // let the download start
@@ -714,7 +716,7 @@ function wireDriverGuide() {
   };
   const closePdf = () => { m.hidden = true; unlock(); };
 
-  btn.addEventListener('click', openPick);
+  btn.addEventListener('click', () => { if (requireAccess(openPick)) openPick(); });
   pick.addEventListener('click', (e) => {
     const opt = e.target.closest('.drvpick__opt');
     if (opt) openPdf(opt.dataset.pdf, opt.dataset.title);
@@ -1767,6 +1769,8 @@ function grantAccess(email, via, firstName) {
   closeSignIn(false);
   paintAccess();
   toast(firstName ? `Welcome, ${firstName}! Signed in as ${email}` : `Signed in as ${email}`, 'ok');
+  const next = _afterSignIn; _afterSignIn = null;
+  if (next) { next(); return; }
   if (!location.hash.startsWith('#/flash')) location.hash = '#/flash'; else route();
 }
 
@@ -1797,11 +1801,14 @@ function closeSignIn(toHome = true) {
   const m = $('#signIn');
   m.hidden = true;
   document.body.style.overflow = '';
+  if (toHome) _afterSignIn = null;                 // closed without signing in
   if (toHome && !signedIn() && location.hash.startsWith('#/flash')) location.hash = '#/';
 }
 /* the gate: true = go ahead; false = the sign-in pop-up is showing instead */
-function requireAccess() {
+let _afterSignIn = null;     // what to do once the sign-in succeeds (e.g. open the Drivers pop-up)
+function requireAccess(then = null) {
   if (signedIn()) return true;
+  _afterSignIn = then;
   openSignIn();
   return false;
 }
@@ -2951,6 +2958,16 @@ function wireBrains() {
   });
   $('#flashBtn').addEventListener('click', flash);
   /* Navbar copies of the same two actions. */
+  /* Sensor Testing opens in a new tab, but only once signed in */
+  $('#navSensor')?.addEventListener('click', (e) => {
+    if (signedIn()) return;
+    e.preventDefault();
+    requireAccess(() => {
+      location.hash = location.hash.startsWith('#/flash') ? location.hash : '#/';
+      $('#navSensor').focus();
+      toast('You\'re signed in. Press Sensor Testing again to open it.', 'ok');
+    });
+  });
   $('#navConnect').addEventListener('click', (e) => {
     if (!requireAccess()) return;
     if (state.connected) { hardClose().then(() => log('Port closed.', 'info')); return; }

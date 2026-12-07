@@ -32,10 +32,9 @@
     ? { label: 'Download drivers', run: () => navLink('navDrivers').click(), icon: 'down' } : null;
   const driverGuideBtn = () => navLink('navDriverGuide')
     ? { label: 'Open install guide', run: () => navLink('navDriverGuide').click(), icon: 'guide' } : null;
-  const sensorBtn = () => {
-    const a = navLink('navSensor');
-    return a ? { label: 'Open Sensor Testing', href: a.getAttribute('href'), newTab: true, icon: 'out' } : null;
-  };
+  /* reuse the navbar button, so it asks for a sign-in the same way */
+  const sensorBtn = () => navLink('navSensor')
+    ? { label: 'Open Sensor Testing', run: () => navLink('navSensor').click(), icon: 'out' } : null;
   const mailBtn = () => EMAIL ? { label: 'Email us', href: 'mailto:' + EMAIL, icon: 'mail' } : null;
   const flasherBtn = () => ({ label: 'Open the flasher', run: () => { location.hash = '#/flash'; }, icon: 'bolt' });
 
