@@ -69,7 +69,7 @@ window.COGGY_ACCESS = {
   ],
 
   /* ------------------------------------------------------------------------
-     OPTIONAL: let a WHOLE email domain in.
+     OPTIONAL: let a WHOLE nemail domain in.
      Anyone whose email ends with one of these may open the Flasher.
      Example:  '@cognospace.in'  lets in  anyone@cognospace.in
      Leave the list empty  [ ]  to allow only the emails above.
