@@ -522,13 +522,137 @@ window.COGGY_WIRING = {
    Copy the example below, remove the //, and change the code and pins.      */
 window.COGGY_WIRING_NANO = {
 
-  // 'CS-G03-A01': {
-  //   pins: [
-  //     { part: 'Red LED',         lead: '+',   pin: 'D7',  kind: 'output' },
-  //     { part: 'Green LED',       lead: '+',   pin: 'D8',  kind: 'output' },
-  //     { part: '4 Digit Display', lead: 'CLK', pin: 'D2',  kind: 'output' },
-  //     { part: '4 Digit Display', lead: 'DIO', pin: 'D3',  kind: 'output' },
-  //   ],
-  // },
+  /* Coggy-NANO PCB pin map (from the Grade 3 / Grade 4 wiring guides)
+       Motor driver       D4 DIR1 · D5 SPEED1 (PWM) · D6 SPEED2 (PWM) · D7 DIR2
+       Ultrasonic header  D8 / D12 : ultrasonic (TRIG 8, ECHO 12) or 4-digit display (CLK 8, DIO 12)
+       I2C header         A4 (SDA) / A5 (SCL) : OLED, or the ultrasonic when the 4-digit display is also used
+       LEDs on the PCB    Red D13 · Yellow D11 · Green D10  (no wiring needed)
+       Buzzer             + to D9, - to GND
+       Sensor pins        D2, D3, A0, A1, A3 : buttons and sensors
+     Buttons use an external pull-down (pin reads HIGH when pressed).          */
 
+  /* ---------------- Class 3 ---------------- */
+  'CS-G03-A01': {   // G3_TrafficSignal_Nano
+    pins: [
+      { part: '4 Digit Display', lead: 'CLK', pin: 'D8',  kind: 'output' },
+      { part: '4 Digit Display', lead: 'DIO', pin: 'D12', kind: 'output' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Display on the ultrasonic header; VCC to 5V, GND to GND. The LEDs are on the PCB, no wiring needed. Red 45 s, yellow 5 s, green 60 s, yellow 5 s, with a countdown.',
+  },
+  'CS-G03-A02': {   // G3_MusicLEDs_Nano
+    pins: [
+      { part: 'Push Button 1', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'Push Button 2', lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Push Button 3', lead: 'OUT', pin: 'A0', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Buttons use a pull-down. Buzzer - to GND. B1 Pac-Man, B2 Super Mario, B3 Happy Birthday, any two together Nokia, all three iPhone. The LEDs chase along with each note.',
+  },
+  'CS-G03-A03': {   // G3_DigitalDice_Nano
+    pins: [
+      { part: 'Push Button', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: '4 Digit Display', lead: 'CLK', pin: 'D8',  kind: 'output' },
+      { part: '4 Digit Display', lead: 'DIO', pin: 'D12', kind: 'output' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Button uses a pull-down. Display on the ultrasonic header, VCC to 5V. Buzzer - to GND. The LEDs chase while rolling and all three blink with the result.',
+  },
+  'CS-G03-A04': {   // G3_2WaySwitch_Nano
+    pins: [
+      { part: 'Push Button 1', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'Push Button 2', lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'Motor 1 (M1)', lead: 'DIR1',   pin: 'D4', kind: 'motor' },
+      { part: 'Motor 1 (M1)', lead: 'SPEED1', pin: 'D5', kind: 'pwm' },
+      { part: 'Motor 2 (M2)', lead: 'DIR2',   pin: 'D7', kind: 'motor' },
+      { part: 'Motor 2 (M2)', lead: 'SPEED2', pin: 'D6', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Plug the motors into M1 and M2 (the PCB motor driver). Swap a motor\'s wires if it spins backwards. Green = motor on, red = motor off, yellow flashes on each press.',
+  },
+  'CS-G03-A05': {   // G3_Doorbell_Nano
+    pins: [
+      { part: 'Push Button', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Button uses a pull-down. Buzzer - to GND. Yellow = ready, red on "ding", green on "dong".',
+  },
+
+  /* ---------------- Class 4 ---------------- */
+  'CS-G04-A01': {   // G4_TimerStopwatch_Nano
+    pins: [
+      { part: '4 Digit Display', lead: 'CLK', pin: 'D8',  kind: 'output' },
+      { part: '4 Digit Display', lead: 'DIO', pin: 'D12', kind: 'output' },
+      { part: 'DEC Button', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'OK Button',  lead: 'OUT', pin: 'D3', kind: 'input' },
+      { part: 'INC Button', lead: 'OUT', pin: 'A0', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Buttons use a pull-down. Display on the ultrasonic header, VCC to 5V. Menu switches Stopwatch / Timer; OK selects, starts and stops; INC / DEC set the timer in seconds.',
+  },
+  'CS-G04-A02': {   // G4_DigitalMeasuringTape_Nano
+    pins: [
+      { part: '4 Digit Display', lead: 'CLK', pin: 'D8',  kind: 'output' },
+      { part: '4 Digit Display', lead: 'DIO', pin: 'D12', kind: 'output' },
+      { part: 'Ultrasonic Sensor', lead: 'TRIG', pin: 'A4', kind: 'output' },
+      { part: 'Ultrasonic Sensor', lead: 'ECHO', pin: 'A5', kind: 'input' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'Uses both, so the display takes the ultrasonic header and the ultrasonic moves to the I2C header (TRIG on SDA, ECHO on SCL). VCC to 5V. Red below 10 cm, yellow 10 to 30 cm, green above 30 cm.',
+  },
+  'CS-G04-A03': {   // G4_RainDetection_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Rain Sensor', lead: 'DO', pin: 'D2', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'OLED on the I2C header (address 0x3C). Rain sensor DO reads LOW when wet, AO not used; set sensitivity with its knob. Green = no rain, red and yellow flash when it rains.',
+  },
+  'CS-G04-A04': {   // G4_CognoJump_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'Push Button', lead: 'OUT', pin: 'D2', kind: 'input' },
+      { part: 'Buzzer', lead: '+', pin: 'D9', kind: 'pwm' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'OLED on the I2C header (address 0x3C). Button uses a pull-down on D2 (its interrupt pin). Press to choose a mode and to jump; the best score is saved.',
+  },
+  'CS-G04-A05': {   // G4_WeatherStation_Nano
+    pins: [
+      { part: 'OLED Display', lead: 'SDA', pin: 'A4', kind: 'i2c' },
+      { part: 'OLED Display', lead: 'SCL', pin: 'A5', kind: 'i2c' },
+      { part: 'DHT11 Sensor', lead: 'DATA', pin: 'D2', kind: 'input' },
+      { part: 'Red LED (on PCB)',    pin: 'D13', kind: 'output' },
+      { part: 'Yellow LED (on PCB)', pin: 'D11', kind: 'output' },
+      { part: 'Green LED (on PCB)',  pin: 'D10', kind: 'output' },
+    ],
+    note: 'OLED on the I2C header (address 0x3C); DHT11 VCC to 5V. Green below 28 C, yellow 28 to 34 C, red 35 C and above. All three on = sensor error.',
+  },
+
+  /* To add another activity, copy a block above and change the code and pins. */
 };
