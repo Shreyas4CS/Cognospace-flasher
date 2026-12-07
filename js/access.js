@@ -56,14 +56,14 @@ window.COGGY_ACCESS = {
      EMAILS THAT MAY OPEN THE FLASHER  (one per line)
      ------------------------------------------------------------------------ */
   emails: [
-    // ----- CognoSpace team -----
-    '21ag1a6951@gmail.com',
-    'sukanya.koona@cognospace.in',
+    // ----- CognoSpace Educator -----
+    //'21ag1a6951@gmail.com',
+    //'sukanya.koona@cognospace.in',
     'cauvery.vr@cognospace.in',
     'shreyas.proddutoori@cognospace.in',
-    'manasa.jogu@cognospace.in',
+    //'manasa.jogu@cognospace.in',
 
-    // ----- Schools -----
+    // ----- Non educator schools -----
     //'teacher1@example.com',
     //'teacher2@example.com',
 
