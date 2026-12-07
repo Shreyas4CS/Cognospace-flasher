@@ -18,10 +18,11 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 
 <script>
-/* paint the right theme before first paint */
+/* paint the right theme before first paint: light by default (the computer's
+   dark mode is ignored); the moon button switches it and is remembered */
 (function(){
-  var s = localStorage.getItem('cognospace-theme');
-  var m = s || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var s = null; try { s = localStorage.getItem('cognospace-theme'); } catch (e) {}
+  var m = s === 'dark' ? 'dark' : 'light';
   document.documentElement.setAttribute('data-theme', m);
   document.documentElement.style.colorScheme = m;
 })();
@@ -317,8 +318,8 @@
     <div class="shell">
       <div class="section__head sr">
         <span class="eyebrow">Two brains · one flasher</span>
-        <h2 style="margin-top:.7rem">Coggy-ESP32 and Coggy-NANO</h2>
-        <p>The same flasher programs both boards. Pick the one on your bench and the shelf shows the activities written for it.</p>
+        <h2 style="margin-top:.7rem">Meet CognoSpace&rsquo;s Coggys</h2>
+        <p>Two learning boards designed by CognoSpace for the classroom, both programmed from this one page. Pick the board on your bench and the shelf shows the activities made for it.</p>
       </div>
       <div class="brains stagger">
         <article class="brain" style="--gc:#F5821E">
@@ -326,13 +327,8 @@
           <div class="brain__body">
             <span class="brain__tag">ESP32</span>
             <h3>Coggy-ESP32</h3>
-            <p>The connected Coggy. Wi-Fi and Bluetooth are built in, so it runs every module on the shelf.</p>
-            <ul class="brain__list">
-              <li><b>Brain</b> ESP32 with Wi-Fi and Bluetooth (BLE)</li>
-              <li><b>Ports</b> six motor ports and six sensor ports</li>
-              <li><b>Modules</b> Mechatronics, IoT/Automation and AI</li>
-              <li><b>USB driver</b> CP210x &middot; program file <code>.bin</code></li>
-            </ul>
+            <p>The connected Coggy. With Wi-Fi and Bluetooth built in, it takes students from blinking LEDs to robots, smart-home projects and AI, all on one board.</p>
+            <div class="brain__chips"><span>Mechatronics</span><span>IoT / Automation</span><span>AI</span></div>
             <button class="btn btn--brand" type="button" data-pick-board="esp32">Flash a Coggy-ESP32</button>
           </div>
         </article>
@@ -341,16 +337,8 @@
           <div class="brain__body">
             <span class="brain__tag">NANO</span>
             <h3>Coggy-NANO</h3>
-            <p>An Arduino Nano on a CognoSpace carrier board, made for hands-on robotics and Mechatronics.</p>
-            <ul class="brain__list">
-              <li><b>Brain</b> Arduino Nano (ATmega328P), mini-USB</li>
-              <li><b>Motors</b> four motor ports (M1&ndash;M4) on a motor driver with heatsink</li>
-              <li><b>Sensors</b> six sensor ports and an ultrasonic header (TRIG / ECHO)</li>
-              <li><b>On board</b> green, yellow and red LEDs, a buzzer, I2C and Bluetooth headers</li>
-              <li><b>Power</b> battery input with an on-board buck converter</li>
-              <li><b>USB driver</b> CH340 &middot; program file <code>.hex</code></li>
-            </ul>
-            <p class="brain__note">No Wi-Fi on the Nano, so IoT/Automation and AI activities need the Coggy-ESP32.</p>
+            <p>The hands-on Coggy. An Arduino Nano brain on a CognoSpace board with motors, sensors, lights and sound ready to go, made for building and moving robots.</p>
+            <div class="brain__chips"><span>Mechatronics</span><span>Robotics</span></div>
             <button class="btn btn--brand" type="button" data-pick-board="nano">Flash a Coggy-NANO</button>
           </div>
         </article>

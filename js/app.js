@@ -35,9 +35,6 @@ import { AvrFlasher, parseIntelHex } from './avr-flasher.js';
       localStorage.setItem(KEY, next);
       apply(next);
     }));
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-    if (!localStorage.getItem(KEY)) apply(e.matches ? 'dark' : 'light');
-  });
   requestAnimationFrame(() => document.body.classList.add('js-loaded'));
 })();
 

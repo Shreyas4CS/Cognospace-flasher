@@ -1002,6 +1002,9 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
   color:color-mix(in srgb,var(--gc) 80%,var(--text));transition:transform 200ms var(--ease)}
 .track:hover .track__go{transform:translateX(4px)}
 
+/* the small eyebrow label sits on its own line, above the section heading */
+.section__head .eyebrow{display:flex;width:fit-content}
+
 /* ---------- two brains: Coggy-ESP32 and Coggy-NANO ---------- */
 .brains{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
 .brain{--gc:var(--brand);display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;
@@ -1021,8 +1024,12 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
 .brain__list li{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;padding-bottom:.45rem;border-bottom:1px dashed var(--border-soft)}
 .brain__list b{color:color-mix(in srgb,var(--gc) 75%,var(--text));font-weight:600}
 .brain__note{margin-top:.9rem!important;font-size:var(--t-xs)!important;color:var(--text-3)!important}
+.brain__chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+.brain__chips span{font-size:var(--t-xs);font-weight:600;padding:.25rem .65rem;border-radius:999px;
+  color:color-mix(in srgb,var(--gc) 78%,var(--text));background:color-mix(in srgb,var(--gc) 12%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--gc) 30%,transparent)}
 .brain .btn{margin-top:auto;align-self:flex-start;background:var(--gc);border-color:var(--gc)}
-.brain__body .brain__list + .btn,.brain__note + .btn{margin-top:1.2rem}
+.brain__chips{margin-bottom:1.3rem}  /* the buttons line up at the bottom of both cards */
 @media (max-width:420px){ .brain__list li{grid-template-columns:1fr;gap:.1rem} }
 
 /* ---------- grade cards v2 ---------- */
