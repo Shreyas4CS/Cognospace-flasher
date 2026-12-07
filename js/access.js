@@ -50,7 +50,7 @@ window.COGGY_ACCESS = {
           1234567890-abcdefg.apps.googleusercontent.com
           Paste it below.
      The Client ID is not a secret: it is fine for it to be in this file.  */
-  googleClientId: '',
+  googleClientId: '248211387975-3s6pqogf5q1hmklrn06sv2o6rg8hj8ni.apps.googleusercontent.com',
 
   /* ------------------------------------------------------------------------
      EMAILS THAT MAY OPEN THE FLASHER  (one per line)
