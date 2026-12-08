@@ -457,7 +457,7 @@ function renderCards() {
     if (a.color) card.style.setProperty('--gc', a.color);
     const parts = (a.components || []).join(' · ');
     card.innerHTML = `<div class="card__top">
-        <span class="card__icon">${catIcon(a.category)}</span>
+        <span class="card__icon">${actIcon(a)}</span>
         <span class="code">${a.code}</span>
         ${a.soon ? '' : `<button type="button" class="card__wire" title="Which pin each part connects to">${ICON_PLUG}Wiring</button>`}
       </div>
@@ -778,7 +778,7 @@ function select(a) {
   syncTargetWire();
   $('#targetName').textContent = a.name;
   $('#targetMeta').textContent = `${a.code} · ${BOARD().model || BOARD().label} · v${a.version}`;
-  $('#targetIco').innerHTML = catIcon(a.category);
+  $('#targetIco').innerHTML = actIcon(a);
   $('#targetIco').style.setProperty('--gc', a.color || 'var(--brand)');
   state.lastFlashOk = false;
   markSelected();
@@ -1948,6 +1948,8 @@ const CAT_ICON = {
   'Educator Resources': '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/>',
 };
 const catIcon = (c) => svg(CAT_ICON[c] || CAT_ICON.Mechatronics);
+/* the activity's own icon, picked from its name (js/activity-icons.js); module icon if none fits */
+const actIcon = (a) => { const d = window.COGGY_ICONS?.svgFor?.(a); return d ? svg(d) : catIcon(a?.category); };
 const ICON_PLUG = svg('<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>');
 const ICON_WIFI = svg('<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>');
 const ICON_CHIP = svg('<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>');

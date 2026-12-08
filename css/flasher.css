@@ -1092,10 +1092,10 @@ body::before{content:'';position:fixed;inset:-12%;z-index:-1;pointer-events:none
 .card{background:linear-gradient(165deg,color-mix(in srgb,var(--gc) 8%,var(--surface)),var(--surface) 58%);
   animation:cardIn .5s var(--ease) backwards;animation-delay:calc(min(var(--i,0),18) * 28ms);outline-offset:2px}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
-.card__icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none;
+.card__icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:none;
   background:color-mix(in srgb,var(--gc) 16%,transparent);color:var(--gc);transition:transform 260ms var(--ease)}
 .card:hover .card__icon{transform:rotate(-8deg) scale(1.08)}
-.card__icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card__icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .card__wire{margin-left:auto;display:inline-flex;align-items:center;gap:.3rem;padding:.26rem .6rem;border-radius:999px;
   border:1px solid color-mix(in srgb,var(--gc) 38%,var(--border));background:var(--surface);cursor:pointer;
   color:color-mix(in srgb,var(--gc) 78%,var(--text));font-size:.7rem;font-weight:600;flex:none;

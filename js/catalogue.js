@@ -40,6 +40,9 @@
                    nano: false,
                  (Whole modules, like AI on the Nano, are switched off in
                  js/settings.js under BOARDS -> modules.)
+     icon        OPTIONAL. The card picks an icon from the name by itself.
+                 To choose one yourself:  icon: "robot",  (names are listed
+                 in js/activity-icons.js)
      soon        OPTIONAL. true = greyed-out "placeholder" card, cannot flash.
      wifiDetails OPTIONAL. true shows a "Wi-Fi credentials" button (ESP32 only,
                  table wise activities only) with ssid / password / ip below.
