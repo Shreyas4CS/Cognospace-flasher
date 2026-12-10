@@ -66,6 +66,7 @@ window.COGGY_ACCESS = {
     //'sukanya.koona@cognospace.in',
     'cauvery.vr@cognospace.in',
     'shreyas.proddutoori@cognospace.in',
+    'krishna.pawar@cognospace.in',
   //'manasa.jogu@cognospace.in',
     'akash.s@cognospace.in',
     'mallika.talluri@cognospace.in',
