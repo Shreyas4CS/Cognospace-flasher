@@ -1076,7 +1076,7 @@ window.COGGY_CATALOGUE = {
           category: "Educator Resources",
           codeType: "universal",
           version: "3.0",
-          description: "CognoQuest 3.0 program for the Coggy-ESP32.",
+          description: "A Bluetooth robot car driven from the CognoQuest webpage. Teams set its name, keys, ultrasonic sensors and obstacle rules there, with no re-flashing.",
           components: ["CognoSpace Mechatronics Kit"],
           boards: ["esp32"],
         },

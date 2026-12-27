@@ -512,7 +512,34 @@ window.COGGY_WIRING = {
       { part: 'DHT11 Sensor', lead: 'DATA', pin: 'Setup page', kind: 'setup' },
     ],
   },
-  /* Activities not listed here (the AI ones, Educator Resources) show a
+  /* ---------------- Educator Resources ---------------- */
+  'CS-ER-A02': {   // CognoQuest 3.0, firmware aiv-2.2
+    note: 'Motor pins are fixed; remove the ENA and ENB jumpers on the L298N. Pick the sensor and buzzer pins in the Code tab of the CognoQuest webpage, then wire to those same pins. TRIG and buzzer: GPIO 4, 5, 15, 16, 17, 18, 19, 21, 22, 23, 32 or 33. ECHO: the same, or 34, 35, 36, 39. Use each pin only once. ECHO sends 5V: put a 1k resistor between ECHO and the GPIO, and a 2k resistor from that GPIO to GND. If the board will not flash or start, unplug IN1 (GPIO 12), flash, then plug it back in.',
+    pins: [
+      { part: 'L298N Motor Driver', lead: 'ENA', pin: 'GPIO 13', kind: 'pwm' },
+      { part: 'L298N Motor Driver', lead: 'IN1', pin: 'GPIO 12', kind: 'motor' },
+      { part: 'L298N Motor Driver', lead: 'IN2', pin: 'GPIO 14', kind: 'motor' },
+      { part: 'L298N Motor Driver', lead: 'ENB', pin: 'GPIO 25', kind: 'pwm' },
+      { part: 'L298N Motor Driver', lead: 'IN3', pin: 'GPIO 27', kind: 'motor' },
+      { part: 'L298N Motor Driver', lead: 'IN4', pin: 'GPIO 26', kind: 'motor' },
+      { part: 'L298N Motor Driver', lead: 'GND', pin: 'GND', kind: 'ground' },
+      { part: 'Front Ultrasonic Sensor (optional)', lead: 'TRIG', pin: 'Code tab', kind: 'setup' },
+      { part: 'Front Ultrasonic Sensor (optional)', lead: 'ECHO', pin: 'Code tab', kind: 'setup' },
+      { part: 'Left Ultrasonic Sensor (optional)', lead: 'TRIG', pin: 'Code tab', kind: 'setup' },
+      { part: 'Left Ultrasonic Sensor (optional)', lead: 'ECHO', pin: 'Code tab', kind: 'setup' },
+      { part: 'Right Ultrasonic Sensor (optional)', lead: 'TRIG', pin: 'Code tab', kind: 'setup' },
+      { part: 'Right Ultrasonic Sensor (optional)', lead: 'ECHO', pin: 'Code tab', kind: 'setup' },
+      { part: 'Back Ultrasonic Sensor (optional)', lead: 'TRIG', pin: 'Code tab', kind: 'setup' },
+      { part: 'Back Ultrasonic Sensor (optional)', lead: 'ECHO', pin: 'Code tab', kind: 'setup' },
+      { part: 'Ultrasonic Sensors', lead: 'VCC', pin: '5V', kind: 'power' },
+      { part: 'Ultrasonic Sensors', lead: 'GND', pin: 'GND', kind: 'ground' },
+      { part: 'Buzzer (optional)', lead: '+', pin: 'Code tab', kind: 'setup' },
+      { part: 'Buzzer (optional)', lead: '-', pin: 'GND', kind: 'ground' },
+      { part: 'Bluetooth', lead: 'Communication', pin: 'Built-in', kind: 'wireless' },
+    ],
+  },
+
+  /* Activities not listed here show a
      "no wiring sheet yet" message until you add a block for them. */
 };
 
