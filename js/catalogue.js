@@ -1071,14 +1071,14 @@ window.COGGY_CATALOGUE = {
         },
         {
           code: "CS-ER-A02",
-          name: "coming soon",
+          name: "CognoQuest 3.0",
           // names: { nano: "Name on the Nano" },   // remove the // and type the Nano name
           category: "Educator Resources",
-          codeType: "table",
-          version: "1.0.0",
-          description: "Coming soon",
+          codeType: "universal",
+          version: "3.0",
+          description: "CognoQuest 3.0 program for the Coggy-ESP32.",
           components: ["CognoSpace Mechatronics Kit"],
-          wifiDetails: true,
+          boards: ["esp32"],
         },
         {
           code: "CS-ER-A03",
