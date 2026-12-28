@@ -77,7 +77,6 @@ window.COGGY_ACCESS = {
     // ----- Non educator schools -----
     //'teacher1@example.com',
     //'teacher2@example.com',
-    'veerababu.veera1@gmail.com',
 
     // add new emails above this line
   ],
