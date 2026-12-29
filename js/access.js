@@ -73,7 +73,6 @@ window.COGGY_ACCESS = {
     'mallika.talluri@cognospace.in',
     'bhargav.nirujogi@cognospace.in',
     'nishanth.rathna@cognospace.in',
-    'veerababu.veera1@gmail.com',
 
     // ----- Non educator schools -----
     //'teacher1@example.com',
